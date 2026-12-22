@@ -16,4 +16,6 @@ tags:
 demoUrl: https://turbosite.io
 ---
 
-TurboSite turns a product description into a landing page. It helps teams explain a new product and collect leads without building the site from scratch.
+A team could start with a short product description, generate a landing page and adapt the result before publishing it.
+
+As [co-founder and CTO](/work#turbosite), I led development of the page builder and designed the drag-and-drop editor. It gave teams control over the page layout and a way to collect sales leads without writing code.

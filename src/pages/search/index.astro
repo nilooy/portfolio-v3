@@ -1,5 +1,8 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content"
+import { getCollection } from "astro:content"
+import { jobs } from "@lib/profile"
+import { formatMonth } from "@lib/experience"
+import { formatDate } from "@lib/utils"
 import PageLayout from "@layouts/PageLayout.astro"
 import TopLayout from "@layouts/TopLayout.astro"
 import BottomLayout from "@layouts/BottomLayout.astro"
@@ -12,17 +15,36 @@ const posts = (await getCollection("blog"))
 const projects = (await getCollection("projects"))
   .filter(post => !post.data.draft)
 
-const data = [...posts, ...projects] as CollectionEntry<"blog">[]
+const data = [
+  ...jobs.map(({ data, slug, body }) => ({
+    kind: "Experience",
+    href: `/work#${slug}`,
+    title: data.company,
+    subtitle: data.role,
+    dates: `${formatMonth(data.dateStart)} – ${formatMonth(data.dateEnd)}`,
+    keywords: [data.summary ?? "", body.replace(/\]\([^)]+\)/g, "]")],
+  })),
+  ...[...posts, ...projects].map(({ data, collection, slug }) => ({
+    kind: collection === "blog" ? "Post" : "Project",
+    href: `/${collection}/${slug}`,
+    title: data.title,
+    subtitle: data.summary,
+    dates: formatDate(data.date),
+    keywords: [slug, ...data.tags],
+  })),
+]
 ---
 
 <PageLayout title={SEARCH.TITLE} description={SEARCH.DESCRIPTION}>
   <TopLayout>
-    <div class="animate page-heading">
+    <h1 class="animate page-heading text-4xl">
       {SEARCH.TITLE}
-    </div>
+    </h1>
   </TopLayout>
   <BottomLayout>
     <div class="animate">
+      <noscript>Search needs JavaScript. Browse <a class="underline" href="/work">experience</a>,
+        <a class="underline" href="/projects">projects</a> or <a class="underline" href="/blog">writing</a>.</noscript>
       <Search client:load data={data}/>
     </div>
   </BottomLayout>

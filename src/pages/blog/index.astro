@@ -16,9 +16,9 @@ const tags = [...new Set(posts.flatMap(post => post.data.tags))]
 
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <TopLayout>
-    <div class="animate page-heading">
+    <h1 class="animate page-heading text-4xl">
       {BLOG.TITLE}
-    </div>
+    </h1>
   </TopLayout>
   <BottomLayout>
     <div class="animate">

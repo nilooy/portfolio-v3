@@ -15,4 +15,6 @@ tags:
 demoUrl: https://podcas.io
 ---
 
-Podcas.io lets creators draft and edit a script, choose voices for up to four speakers and publish the resulting episode. Listeners can discover shows in the community library.
+Creators could write a script, assign up to four voices to different speakers and publish a podcast episode. Listeners could then find the show in the community library.
+
+As [co-founder and CTO](/work#podcas), I led development from prototype to production. I used Next.js and Supabase for the application and integrated OpenAI and PlayHT into the script and voice workflow.

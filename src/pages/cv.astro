@@ -2,7 +2,7 @@
 import PageLayout from "@layouts/PageLayout.astro"
 import WorkList from "@components/WorkList.astro"
 import { SOCIALS } from "@consts"
-import { profile, skills, description } from "@lib/profile"
+import { profile, skills } from "@lib/profile"
 
 const contacts = [
   { TEXT: "+31 6 85251384", HREF: "tel:+31685251384" },
@@ -17,7 +17,7 @@ const training = [
 ]
 ---
 
-<PageLayout title={`${profile.name} — CV`} description={description}>
+<PageLayout title={`${profile.name} — CV`} description={`CV of ${profile.name}, ${profile.title} at ${profile.company} in ${profile.location}. ${profile.years}+ years of experience, technical skills and contact details.`}>
   <div class="resume mx-auto max-w-screen-md w-full px-5 pt-28 pb-12">
     <div class="intro">
       <div class="flex items-center justify-between gap-4 flex-wrap">
@@ -33,7 +33,7 @@ const training = [
       </ul>
       <p class="bio mt-5 leading-relaxed">
         I’m a software engineer with {profile.years}+ years of experience in developer tools, voice AI and web applications.
-        I co-founded TurboSite and Motionit.ai and built live streaming tools for virtual events.
+        I co-founded Podcas, TurboSite and Motionit.ai and built live streaming tools for virtual events.
       </p>
     </div>
     <section>
@@ -61,11 +61,11 @@ const training = [
   dl { @apply grid mt-4 gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-3; }
   dd { @apply mb-2 sm:mb-0; }
   .contacts { overflow-wrap: anywhere; }
-  @page { size: A4; margin: 11mm 13mm; }
+  @page { size: A4; margin: 11mm 13mm; background: white; }
   @media print {
     :global(html), :global(body), :global(main) {
       display: block !important; height: auto !important; overflow: visible !important;
-      background: white !important; color: #141414 !important; color-scheme: light;
+      background: white !important; color: #141414 !important; color-scheme: light !important;
     }
     :global(header), :global(footer), :global(#drawer), #print-cv { display: none !important; }
     .resume { max-width: none; padding: 0; }

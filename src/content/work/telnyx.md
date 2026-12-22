@@ -3,6 +3,7 @@ company: "Telnyx"
 role: "Senior Software Engineer"
 dateStart: "07/07/2025"
 dateEnd: "Present"
+location: "Turin, Italy (Remote, full-time)"
 summary: "Developer tools for building, deploying and connecting AI agents to live phone calls."
 ---
 

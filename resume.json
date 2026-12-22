@@ -1,7 +1,7 @@
 {
   "basicInfo": {
-    "name": "Rezwan Ferdous Niloy",
-    "role": "Senior Fullstack Engineer",
+    "name": "Md Rezwan Ferdous Niloy",
+    "role": "Senior Software Engineer",
     "email": "nilooy.dev@gmail.com",
     "location": "Turin, Piedmont, Italy",
     "LinkedIn": "https://www.linkedin.com/in/rezwanferdousniloy",
@@ -63,19 +63,31 @@
   ],
   "experience": [
     {
+      "company": "Telnyx",
+      "role": "Senior Software Engineer",
+      "duration": "July 2025 - Present",
+      "description": "Work on the Telnyx Agent SDK, the Agent Control Plane (telnyx-acp) and the edge voice layer for live calls. Contribute to the Node.js SDK, documentation and website."
+    },
+    {
+      "company": "Podcas",
+      "role": "Co-founder and CTO",
+      "duration": "December 2024 - July 2025",
+      "description": "Led development of a multi-voice podcast editor from prototype to production with Next.js, Supabase, OpenAI and PlayHT."
+    },
+    {
       "company": "Promptform",
-      "role": "Senior Fullstack Engineer (Contract)",
+      "role": "Senior Full Stack Engineer (Contract)",
       "duration": "January 2024 - June 2025",
       "description": "Designed a tenant's visual website editor and optimized platform functionality for a B2B AI no-code application."
     },
     {
       "company": "Theseus",
-      "role": "Senior Fullstack Engineer (Contract)",
+      "role": "Senior Full Stack Engineer (Contract)",
       "duration": "October 2023 - January 2024",
       "description": "Led innovations in a capital market conversation analytics platform, enhancing privacy and efficiency."
     },
     {
-      "company": "Turbosite",
+      "company": "TurboSite",
       "role": "Co-founder and CTO",
       "duration": "July 2023 - October 2023",
       "description": "Developed and launched TurboSite, an AI-powered platform for creating high-converting landing pages."

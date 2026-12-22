@@ -85,16 +85,12 @@ article {
   }
 }
 
-/** styles for public /animation.js */
-.animate {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.animate.show {
-  opacity: 1;
-  transform: translateY(0);
+/* Keep content readable while scripts load, including on slow connections. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate { animation: enter 180ms ease-out; }
+  @keyframes enter {
+    from { opacity: .8; transform: translateY(4px); }
+  }
 }
 
 article img {
@@ -102,8 +98,4 @@ article img {
   padding-bottom: 20px;
   display: block;
   margin: 0 auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate { opacity: 1; transform: none; transition: none; }
 }

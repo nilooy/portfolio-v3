@@ -3,10 +3,10 @@ import PageLayout from "@layouts/PageLayout.astro"
 import Container from "@components/Container.astro"
 import WorkList from "@components/WorkList.astro"
 import { WORK } from "@consts"
-import { profile, description } from "@lib/profile"
+import { profile } from "@lib/profile"
 ---
 
-<PageLayout title={WORK.TITLE} description={description}>
+<PageLayout title={WORK.TITLE} description={`${profile.name}’s ${profile.years}+ years of experience. ${WORK.DESCRIPTION}`}>
   <div class="pt-28 pb-8">
     <Container size="md">
       <div class="border-b border-black/15 dark:border-white/20 pb-7">

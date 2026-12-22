@@ -1,58 +1,54 @@
-import type { CollectionEntry } from "astro:content"
-import { createEffect, createSignal } from "solid-js"
+import { createMemo, createSignal, For } from "solid-js"
 import Fuse from "fuse.js"
-import ArrowCard from "@components/ArrowCard"
 
-type Props = {
-  data: CollectionEntry<"blog">[]
+type SearchEntry = {
+  kind: string
+  href: string
+  title: string
+  subtitle: string
+  dates: string
+  keywords: string[]
 }
 
-export default function Search({data}: Props) {
+export default function Search({ data }: { data: SearchEntry[] }) {
   const [query, setQuery] = createSignal("")
-  const [results, setResults] = createSignal<CollectionEntry<"blog">[]>([])
-
+  const term = () => query().trim()
   const fuse = new Fuse(data, {
-    keys: ["slug", "data.title", "data.summary", "data.tags"],
-    includeMatches: true,
+    keys: [{ name: "title", weight: 3 }, "subtitle", "keywords"],
+    ignoreLocation: true,
     minMatchCharLength: 2,
-    threshold: 0.4,
+    threshold: 0.25,
   })
-
-  createEffect(() => {
-    if (query().length < 2) {
-      setResults([])
-    } else {
-      setResults(fuse.search(query()).map((result) => result.item))
-    }
-  })
-
-  const onInput = (e: Event) => {
-    const target = e.target as HTMLInputElement
-    setQuery(target.value)
-  }
+  const results = createMemo(() => term().length < 2 ? [] : fuse.search(term()).map(match => match.item))
 
   return (
-    <div class="flex flex-col">
+    <div>
+      <label for="site-search" class="block mb-3">Search work experience, projects and posts</label>
       <div class="relative">
-        <input name="search" type="text" value={query()} onInput={onInput} autocomplete="off" spellcheck={false} placeholder="What are you looking for?" class="w-full px-2.5 py-1.5 pl-10 rounded outline-none text-black dark:text-white bg-black/5 dark:bg-white/15 border border-black/10 dark:border-white/20 focus:border-black focus:dark:border-white"/>
-        <svg class="absolute size-6 left-1.5 top-1/2 -translate-y-1/2 stroke-current">
-          <use href={`/ui.svg#search`}/>
+        <input id="site-search" name="search" type="search" value={query()}
+          onInput={event => setQuery(event.currentTarget.value)}
+          autocomplete="off" spellcheck={false} placeholder="Try Telnyx, voice or Supabase"
+          class="w-full px-2.5 py-2 pl-10 rounded text-black dark:text-white bg-black/5 dark:bg-white/15 border border-black/10 dark:border-white/20 focus:outline-teal-600"/>
+        <svg aria-hidden="true" class="absolute size-6 left-1.5 top-1/2 -translate-y-1/2 stroke-current">
+          <use href="/ui.svg#search"/>
         </svg>
       </div>
-      {(query().length >= 2 && results().length >= 1) && (
-        <div class="mt-12">
-          <div class="text-sm uppercase mb-2">
-            Found {results().length} results for {`'${query()}'`}
-          </div>
-          <ul class="flex flex-col gap-3">
-            {results().map(result => (
-              <li>
-                <ArrowCard entry={result} pill={true} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <p role="status" class="text-sm mt-5 mb-3 break-words">
+        {term().length < 2 ? "Enter at least two characters." :
+          results().length ? `${results().length} ${results().length === 1 ? "result" : "results"} for “${term()}”` :
+          `No results for “${term()}”. Try a company, project or technology.`}
+      </p>
+      <ul class="flex flex-col gap-3">
+        <For each={results()}>{result => (
+          <li>
+            <a href={result.href} class="block p-4 border rounded-lg hover:bg-black/5 dark:hover:bg-white/10 border-black/15 dark:border-white/20">
+              <span class="text-sm">{result.kind} · {result.dates}</span>
+              <span class="block font-semibold mt-2 text-black dark:text-white">{result.title} →</span>
+              <span class="text-sm">{result.subtitle}</span>
+            </a>
+          </li>
+        )}</For>
+      </ul>
     </div>
   )
 }
