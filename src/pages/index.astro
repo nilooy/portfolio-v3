@@ -1,13 +1,17 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro"
-import Container from "@components/Container.astro"
 import AIWork from "@components/AIWork.astro"
+import VoiceArt from "@components/VoiceArt.astro"
+import TechnologyGrid from "@components/TechnologyGrid.astro"
 import WorkList from "@components/WorkList.astro"
 import { SOCIALS } from "@consts"
 import { profile, skills, description } from "@lib/profile"
+
+const email = SOCIALS.find(link => link.NAME === "Email")!
+const networks = SOCIALS.filter(link => ["GitHub", "LinkedIn"].includes(link.NAME))
 ---
 
-<PageLayout title={`${profile.title} at ${profile.company}`} description={description}>
+<PageLayout title={`${profile.name} — ${profile.title} at ${profile.company}`} description={description}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Person",
@@ -16,65 +20,130 @@ import { profile, skills, description } from "@lib/profile"
     url: Astro.site?.href,
     jobTitle: profile.title,
     worksFor: { "@type": "Organization", name: profile.company },
+    knowsAbout: ["Voice AI", "Developer tools", ...skills],
     sameAs: SOCIALS.filter(social => social.HREF.startsWith("https://")).map(social => social.HREF),
   })} />
-  <section class="intro relative pt-28 sm:pt-36 pb-12 sm:pb-16">
-    <Container size="md">
-      <p class="mb-3 text-lg sm:text-xl font-bold">Hi, I’m Niloy <span aria-hidden="true">👋</span></p>
-      <h1 class="text-black dark:text-white font-bold tracking-tight text-4xl sm:text-5xl">
-        {profile.title}
-      </h1>
-      <p class="mt-2 text-lg font-bold text-teal-800 dark:text-teal-300">
-        {profile.company} <span class="mx-1 font-normal" aria-hidden="true">·</span> {profile.location}
-      </p>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed">
-        I build developer tools for <a class="underline underline-offset-4 decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300" href="#ai">voice AI</a> at Telnyx.
-        In {profile.years}+ years as a software engineer, I’ve built live streaming tools for conferences
-        and co-founded Podcas, TurboSite and Motionit.ai.
-      </p>
-      <div class="mt-6 flex items-center flex-wrap gap-3">
-        <a href="/cv" class="rounded-md bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 font-bold hover:opacity-80">View my CV <span class="ml-1" aria-hidden="true">→</span></a>
-        <a href="#contact" class="rounded-md border border-black/20 dark:border-white/30 px-5 py-2.5 font-bold hover:bg-black/5 dark:hover:bg-white/10">Get in touch</a>
+  <div class="hero">
+    <div class="frame intro">
+      <div class="identity">
+        <p class="name">{profile.name}</p>
+        <h1>{profile.title} at <a href="/work#telnyx">{profile.company}</a></h1>
+        <p class="pitch">
+          I build tools that help developers bring <a href="#ai">voice AI</a> to live phone calls.
+          I’ve spent {profile.years}+ years in software engineering and co-founded three AI startups.
+        </p>
+        <div class="meta">
+          <span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            {profile.location}
+          </span>
+          <span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg>
+            English &amp; Italian
+          </span>
+        </div>
+        <div class="actions">
+          <a class="button" href="/Niloy-CV.pdf" download="Niloy-CV.pdf">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Download CV
+          </a>
+          <a href={email.HREF} class="button secondary">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            Get in touch
+          </a>
+          <div class="networks">
+            {networks.map(link => (
+              <a href={link.HREF} aria-label={link.NAME} title={link.NAME}><svg width="21" height="21" aria-hidden="true"><use href={`/social.svg#${link.ICON}`}/></svg></a>
+            ))}
+          </div>
+        </div>
       </div>
-    </Container>
-  </section>
-  <div class="pb-12">
-    <Container size="md">
-      <section aria-labelledby="experience" class="pt-4">
-        <h2 id="experience" class="mb-6">Work experience</h2>
+      <div class="visual"><VoiceArt /></div>
+    </div>
+  </div>
+  <div class="frame">
+    <div class="overview">
+      <section aria-labelledby="experience">
+        <div class="heading-row">
+          <h2 id="experience" class="section-title">Work experience</h2>
+          <a class="more" href="/work" aria-label="Show more work experience">Show more <span aria-hidden="true">→</span></a>
+        </div>
         <WorkList view="preview" />
-        <a class="more mt-6 ml-6" href="/work" aria-label="Show more work experience">Show more <span aria-hidden="true">→</span></a>
       </section>
-      <AIWork />
-      <section class="block-section">
-        <h2>Technologies</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {skills.map(skill => <li class="rounded border border-black/15 dark:border-white/20 text-sm py-1 px-2.5">{skill}</li>)}
-        </ul>
-      </section>
-      <section id="contact" class="block-section scroll-mt-20">
-        <h2>Get in touch</h2>
-        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-          {SOCIALS.map(social => (
-            <>
-              <dt>{social.NAME}</dt>
-              <dd class="break-words"><a href={social.HREF} class="underline underline-offset-4 hover:text-teal-700 dark:hover:text-teal-300">{social.TEXT}</a></dd>
-            </>
-          ))}
-        </dl>
-      </section>
-    </Container>
+      <TechnologyGrid />
+    </div>
+    <AIWork />
+    <section id="contact">
+      <div>
+        <h2 class="section-title">Get in touch</h2>
+        <p>Have a role in mind? Send me a little about the team and what you’re building.</p>
+      </div>
+      <div class="contact-links">
+        <a href={email.HREF}>{email.TEXT} <span aria-hidden="true">↗</span></a>
+        <div>
+          {networks.map(link => <a href={link.HREF}>{link.NAME} <span aria-hidden="true">↗</span></a>)}
+        </div>
+      </div>
+    </section>
   </div>
 </PageLayout>
 
 <style>
-  .intro::before {
-    @apply bg-dot-black/[0.12] dark:bg-dot-white/[0.18];
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    mask-image: radial-gradient(ellipse at 68% 32%, transparent 5%, black 95%), linear-gradient(to bottom, transparent, black 22%, transparent);
-    mask-composite: intersect;
+  .hero { border-bottom: 1px solid var(--rule); overflow: clip; isolation: isolate; background: linear-gradient(110deg, var(--paper) 39%, color-mix(in srgb, var(--wash) 72%, var(--paper))); }
+  .intro { display: grid; grid-template-columns: 56% 44%; align-items: center; padding-block: 8.6rem 4.1rem; }
+  .name { color: var(--accent); display: flex; align-items: center; gap: .75rem; font-size: 1.05rem; font-weight: 680; }
+  .name::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+  h1 { text-wrap: balance; max-width: 9.1em; margin-top: 1rem; font-size: clamp(2.8rem, 5.38vw, 4.16rem); font-weight: 725; line-height: 1.055; letter-spacing: -.061em; }
+  h1 a { color: var(--accent); }
+  .pitch { font-size: clamp(1.05rem, 1.58vw, 1.2rem); letter-spacing: -.014em; line-height: 1.63; max-width: 32rem; margin-top: 1.35rem; text-wrap: pretty; }
+  .pitch a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .21em; }
+  .pitch a:hover { color: var(--accent); }
+  .meta, .meta span, .actions, .networks, .networks a, .heading-row, #contact { display: flex; align-items: center; }
+  .meta { gap: 1.25rem; flex-wrap: wrap; margin-top: 1.1rem; font-size: .92rem; color: var(--quiet); font-weight: 510; }
+  .meta span { gap: .4rem; }
+  .actions { margin-top: 1.95rem; flex-wrap: wrap; gap: .75rem; }
+  .networks { margin-left: .3rem; }
+  .networks a { width: 40px; height: 44px; justify-content: center; fill: currentColor; color: var(--ink); }
+  .networks a:hover, .more:hover { color: var(--accent); }
+  .visual { position: relative; margin-inline: -2% -6%; }
+  .overview { display: grid; grid-template-columns: 1.21fr 1fr; gap: clamp(2.8rem, 6vw, 5.6rem); padding-block: 3.6rem 4rem; }
+  .heading-row { justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.65rem; }
+  .more { color: var(--accent); font-size: .9rem; font-weight: 650; white-space: nowrap; }
+  .more span { margin-left: .2rem; }
+  .more:hover { text-decoration: underline; text-underline-offset: .25em; }
+  #contact { border-top: 1px solid var(--rule); justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-block: 3.6rem; }
+  #contact p { margin-top: .75rem; max-width: 31rem; line-height: 1.7; }
+  #contact a { font-size: clamp(1.05rem, 2.4vw, 1.6rem); font-weight: 650; letter-spacing: -.025em; color: var(--accent); }
+  .contact-links div { display: flex; gap: 1.25rem; margin-top: .55rem; }
+  #contact .contact-links div a { font-size: .95rem; color: var(--text); }
+  #contact a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  @media (max-width: 920px) {
+    .overview { grid-template-columns: 1fr; }
+    .intro { grid-template-columns: 60% 40%; padding-block: 7.5rem 3.5rem; }
+    .actions { gap: .5rem; }
+    .visual { margin-inline: 1% -10%; }
   }
-  h2 { @apply text-2xl font-bold text-black dark:text-white tracking-tight; }
-  .more { @apply inline-flex gap-1 items-center font-bold underline underline-offset-4 decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300; }
-  .block-section { @apply border-t border-black/10 dark:border-white/20 pt-9 mt-10; }
+  @media (max-width: 740px) {
+    .intro { display: block; position: relative; padding-block: 7.5rem 3.25rem; }
+    .identity { position: relative; z-index: 1; }
+    .visual { position: absolute; right: -86px; top: 45px; width: 260px; opacity: .14; z-index: -1; }
+    .name { font-size: .95rem; }
+    h1 { font-size: clamp(2.1rem, 9.25vw, 3.35rem); }
+    .pitch { margin-top: 1.2rem; }
+    .overview { padding-block: 2.4rem 3rem; }
+    .meta { gap: 1rem; font-size: .85rem; }
+    .actions { margin-top: 1.5rem; }
+    .actions .button { padding: .75rem; font-size: .86rem; }
+    .heading-row { margin-bottom: 1.15rem; }
+    .networks { margin: 0; }
+  }
+  @media (max-width: 480px) {
+    .networks { display: none; }
+    .heading-row { gap: .3rem; }
+    .more { font-size: .82rem; }
+  }
+  @media (max-width: 360px) {
+    .heading-row h2 { font-size: 1.34rem; }
+    .actions .button { padding-inline: .62rem; font-size: .83rem; }
+  }
 </style>

@@ -1,85 +1,33 @@
 ---
 import { SITE, SOCIALS } from "@consts"
-import Container from "@components/Container.astro"
 ---
-
-<footer class="relative bg-white dark:bg-black">
-  <div class="animate">
-    <section class="py-5">
-      <Container size="md">
-        <div class="flex items-center justify-center sm:justify-end">
-          <button id="back-to-top" aria-label="Back to top of page" class="group flex w-fit p-1.5 gap-1.5 text-sm items-center border rounded hover:bg-black/5 hover:dark:bg-white/10 border-black/15 dark:border-white/20 transition-colors duration-300 ease-in-out">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stroke-current group-hover:stroke-black group-hover:dark:stroke-white rotate-90">
-              <line x1="19" y1="12" x2="5" y2="12" class="scale-x-0 group-hover:scale-x-100 translate-x-3 group-hover:translate-x-0 transition-all duration-300 ease-in-out" />
-              <polyline points="12 19 5 12 12 5" class="translate-x-1 group-hover:translate-x-0 transition-all duration-300 ease-in-out" />
-            </svg>
-            <div class="w-full group-hover:text-black group-hover:dark:text-white transition-colors duration-300 ease-in-out">
-              Back to top
-            </div>
-          </button>
-        </div>
-      </Container>
-    </section>
-  
-    <section class=" py-5 overflow-hidden whitespace-nowrap border-t border-black/10 dark:border-white/25">
-      <Container size="md">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="flex flex-col items-center sm:items-start">
-            <a href="/" class="flex gap-1 w-fit font-semibold text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
-              <img src="/brand.svg" alt="nilooy logo" width="26"/>
-              {SITE.TITLE}
-            </a>
-          </div>
-          <a class="text-sm text-center sm:text-right hover:underline" href="/cv">View CV →</a>
-        </div>
-      </Container>
-    </section>
-  
-    <section class=" py-5 overflow-hidden whitespace-nowrap border-t border-black/10 dark:border-white/25">
-      <Container size="md">
-        <div class="h-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="order-2 sm:order-1 flex flex-col items-center justify-center sm:items-start">
-            <div class="text-sm">&copy; {new Date().getFullYear()} {SITE.AUTHOR}</div>
-          </div>
-  
-          <div class="order-1 sm:order-2 flex justify-center sm:justify-end">
-            <div class="flex flex-wrap gap-1 items-center justify-center">
-              {
-                SOCIALS.map((SOCIAL) => (
-                  <a 
-                    href={SOCIAL.HREF} 
-                    target="_blank" 
-                    aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`} 
-                    class="group size-10 rounded-full p-2 items-center justify-center hover:bg-black/5 dark:hover:bg-white/20  blend"
-                  >
-                    <svg class="size-full fill-current group-hover:fill-black group-hover:dark:fill-white blend">
-                      <use href={`/social.svg#${SOCIAL.ICON}`} />
-                    </svg>
-                  </a>
-                ))
-              }
-              </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+<footer>
+  <div class="frame">
+    <small>© {new Date().getFullYear()} {SITE.AUTHOR}</small>
+    <div class="socials">
+      {SOCIALS.map(({ HREF, NAME, ICON }) => (
+        <a href={HREF} aria-label={NAME} title={NAME}>
+          <svg width="19" height="19" fill="currentColor" aria-hidden="true"><use href={`/social.svg#${ICON}`}/></svg>
+        </a>
+      ))}
+      <a href="/rss.xml" aria-label="Project RSS feed" title="Project RSS feed">
+        <svg width="18" height="18" stroke="currentColor" aria-hidden="true"><use href="/ui.svg#rss"/></svg>
+      </a>
+      <a href="#" class="top">Back to top ↑</a>
+    </div>
   </div>
-
 </footer>
-
-<script is:inline>
-  function goBackToTop(event) {
-    event.preventDefault()
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    })
+<style>
+  footer { border-top: 1px solid var(--rule); color: var(--quiet); }
+  .frame, .socials, a { display: flex; align-items: center; }
+  .frame { padding-block: 1.5rem; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  small, .top { font-size: .85rem; }
+  a { width: 40px; height: 40px; justify-content: center; }
+  a:hover { color: var(--accent); }
+  .top { width: auto; margin-left: 1rem; font-weight: 600; }
+  @media (max-width: 640px) {
+    .frame { flex-direction: column-reverse; gap: .5rem; }
+    a { width: 36px; }
+    .top { margin-left: .7rem; }
   }
-
-  function inintializeBackToTop() {
-    const backToTop = document.getElementById("back-to-top")
-    backToTop?.addEventListener("click", goBackToTop)
-  }
-
-  inintializeBackToTop()
-</script>
+</style>

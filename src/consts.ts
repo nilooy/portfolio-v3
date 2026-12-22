@@ -22,31 +22,17 @@ export const PROJECTS: Page = {
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
-  DESCRIPTION: "Search AI work, experience and projects by keyword.",
+  DESCRIPTION: "Search skills, AI work, experience and projects by keyword.",
 }
 
 // Links
 export const LINKS: Links = [
-  { 
-    TEXT: "Home", 
-    HREF: "/", 
-  },
-  { 
-    TEXT: "Experience", 
-    HREF: "/work",
-  },
-  {
-    TEXT: "AI work",
-    HREF: "/#ai",
-  },
-  {
-    TEXT: "CV",
-    HREF: "/cv",
-  },
-  { 
-    TEXT: "Projects", 
-    HREF: "/projects", 
-  },
+  { TEXT: "Home", HREF: "/" },
+  { TEXT: "Experience", HREF: "/work" },
+  { TEXT: "Technologies", HREF: "/#technologies" },
+  { TEXT: "AI work", HREF: "/#ai" },
+  { TEXT: "Projects", HREF: "/projects" },
+  { TEXT: "CV", HREF: "/cv" },
 ]
 
 // Socials

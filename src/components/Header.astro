@@ -1,111 +1,85 @@
 ---
-import { SITE, LINKS } from "@consts"
-import { cn } from "@lib/utils"
+import { LINKS } from "@consts"
 const { pathname } = Astro.url
-const subpath = pathname.match(/[^/]+/g)
-import Container from "@components/Container.astro"
+const active = "/" + pathname.split("/")[1]
 ---
-
-<header id="header" class="fixed top-0 w-full h-16 z-50 ">
-  <Container size="md">
-    <div class="relative h-full w-full">
-      <div class="absolute left-0 top-1/2 -translate-y-1/2 flex gap-1 font-semibold">
-        <a href="/" class="flex items-center gap-1 text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
-          <img src="/brand.svg" alt="nilooy logo" width="26"/>
-          <div class="mt-1">
-            {SITE.TITLE}
-          </div>
-        </a>
-      </div>
-
-    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-      <nav class="hidden md:flex items-center justify-center text-sm gap-1">
-        {
-          LINKS.map((LINK) => (
-            <a href={LINK.HREF}
-              aria-current={pathname === LINK.HREF || "/" + subpath?.[0] === LINK.HREF ? "page" : undefined}
-              class={cn("h-8 rounded-full px-3 whitespace-nowrap text-current", "flex items-center justify-center", "transition-colors duration-300 ease-in-out",
-                "aria-[current]:bg-black aria-[current]:text-white dark:aria-[current]:bg-white dark:aria-[current]:text-black",
-                "hover:bg-black/5 dark:hover:bg-white/20 hover:text-black dark:hover:text-white"
-              )}>
-              {LINK.TEXT}
-            </a>
-          ))
-        }
-      </nav>
-    </div>
-
-    <div class="buttons absolute right-0 top-1/2 -translate-y-1/2 flex gap-1">
-      <a href="/search" aria-label={`Search experience and projects on ${SITE.TITLE}`} class={cn("hidden md:flex", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out", pathname === "/search" || "/" + subpath?.[0] === "/search" ? "pointer-events-none bg-black dark:bg-white text-white dark:text-black" : "")}>
-        <svg class="size-full">
-          <use href="/ui.svg#search"></use>
-        </svg>
+<header id="header">
+  <div class="frame bar">
+    <a class="wordmark" href="/" aria-label="Niloy home">
+      <img src="/brand.svg" alt="" width="31" height="30"/>
+      Niloy<span>.</span>
+    </a>
+    <nav aria-label="Main">
+      {LINKS.filter(link => link.HREF !== "/cv").map(({HREF, TEXT}) => (
+        <a href={HREF} aria-current={active === HREF ? "page" : undefined}>{TEXT}</a>
+      ))}
+    </nav>
+    <div class="buttons">
+      <a href="/search" aria-label="Search experience and projects" class="icon search">
+        <svg aria-hidden="true"><use href="/ui.svg#search"/></svg>
       </a>
-
-      <a href="/rss.xml" target="_blank" aria-label={`Project RSS feed for ${SITE.TITLE}`} class={cn("hidden md:flex", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out")}>
-        <svg class="size-full">
-          <use href="/ui.svg#rss"></use>
-        </svg>
-      </a>
-
-      <button id="header-theme-button" aria-label={`Toggle light and dark theme`} class={cn("hidden md:flex", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out")}>
-        <svg class="size-full block dark:hidden">
-          <use href="/ui.svg#sun"></use>
-        </svg>
-        <svg class="size-full hidden dark:block">
-          <use href="/ui.svg#moon"></use>
-        </svg>
+      <button id="header-theme-button" aria-label="Toggle light and dark theme" class="icon">
+        <svg aria-hidden="true" class="hidden dark:block"><use href="/ui.svg#sun"/></svg>
+        <svg aria-hidden="true" class="block dark:hidden"><use href="/ui.svg#moon"/></svg>
       </button>
-
-      <button id="header-drawer-button" aria-controls="drawer" aria-expanded="false" aria-label={`Toggle drawer open and closed`} class={cn("flex md:hidden", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out")}>
-        <svg id="drawer-open" class="size-full">
-          <use href="/ui.svg#menu"></use>
-        </svg>
-        <svg id="drawer-close" class="size-full">
-          <use href="/ui.svg#x"></use>
-        </svg>
+      <a href="/cv" class="button secondary cv-link">View CV <span aria-hidden="true">↗</span></a>
+      <button id="header-drawer-button" aria-controls="drawer" aria-expanded="false" aria-label="Toggle drawer open and closed" class="icon">
+        <svg aria-hidden="true" id="drawer-open"><use href="/ui.svg#menu"/></svg>
+        <svg aria-hidden="true" id="drawer-close"><use href="/ui.svg#x"/></svg>
       </button>
     </div>
   </div>
-  </Container>
 </header>
-
 <style>
-  #header-drawer-button > #drawer-open {
-    @apply block;
+  header { position: fixed; inset: 0 0 auto; z-index: 50; background: color-mix(in srgb, var(--paper) 93%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+  .bar, .wordmark, .buttons, nav, .icon { display: flex; align-items: center; }
+  .bar { height: 74px; justify-content: space-between; }
+  .wordmark { font-weight: 775; font-size: 1.35rem; letter-spacing: -.05em; color: var(--ink); }
+  .wordmark img { margin-right: .55rem; }
+  :global(.dark) .wordmark img { filter: invert(1); }
+  .wordmark span, nav a[aria-current], nav a:hover { color: var(--accent); }
+  nav { gap: clamp(1.05rem,2.4vw,2rem); font-size: .92rem; font-weight: 580; }
+  nav a { white-space: nowrap; padding-block: .6rem; }
+  .buttons { gap: 2px; }
+  .icon { justify-content: center; height: 40px; width: 40px; border-radius: 50%; color: var(--ink); }
+  .icon:hover { background: var(--wash); }
+  .icon svg { width: 19px; height: 19px; stroke: currentColor; }
+  .cv-link { min-height: 38px; font-size: .875rem; padding-inline: 1rem; gap: .45rem; margin-left: .65rem; }
+  #header-drawer-button, #drawer-close, .open #drawer-open { display: none; }
+  .open #drawer-close { display: block; }
+  @media(max-width: 899px) {
+    .bar { height: 66px; }
+    nav, .search { display: none; }
+    #header-drawer-button { display: flex; }
+    .cv-link { margin: 0 .25rem; padding-inline: .75rem; }
+    .buttons { margin-right: -6px; }
   }
-
-  #header-drawer-button > #drawer-close {
-    @apply hidden;
-  }
-
-  #header-drawer-button.open > #drawer-open {
-    @apply hidden;
-  }
-
-  #header-drawer-button.open > #drawer-close {
-    @apply block;
+  @media(max-width: 359px) {
+    .wordmark img { width: 26px; }
+    .wordmark { font-size: 1.1rem; }
+    .icon { width: 36px; }
+    .cv-link { padding-inline: .58rem; }
   }
 </style>
-
-<script is:inline>
-  function toggleDrawer() {
-    const drawer = document.getElementById("drawer")
-    const drawerButton = document.getElementById("header-drawer-button")
-    drawer?.classList.toggle("open")
-    drawerButton?.classList.toggle("open")
-    drawerButton?.setAttribute("aria-expanded", String(drawer?.classList.contains("open")))
-    drawer?.toggleAttribute("inert", !drawer.classList.contains("open"))
+<script>
+  const trigger = document.getElementById("header-drawer-button")!
+  const drawer = document.getElementById("drawer")!
+  function showMenu(open: boolean) {
+    trigger.setAttribute("aria-expanded", String(open))
+    trigger.classList.toggle("open", open)
+    drawer.classList.toggle("open", open)
+    drawer.toggleAttribute("inert", !open)
+    if (open) drawer.querySelector("a")?.focus({preventScroll: true})
   }
-
-  function initializeDrawerButton() {
-    const drawerButton = document.getElementById("header-drawer-button")
-    drawerButton?.addEventListener("click", toggleDrawer)
-    // A same-page section link does not reload the layout.
-    document.addEventListener("click", event => {
-      if (event.target.closest("#drawer.open a")) toggleDrawer()
-    })
-  }
-
-  initializeDrawerButton()
+  trigger.addEventListener("click", () => showMenu(!drawer.classList.contains("open")))
+  drawer.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest("a")) showMenu(false)
+  })
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && drawer.classList.contains("open")) {
+      showMenu(false)
+      trigger.focus()
+    }
+  })
+  window.matchMedia("(min-width: 900px)").addEventListener("change", () => showMenu(false))
 </script>

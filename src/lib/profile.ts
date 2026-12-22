@@ -1,3 +1,4 @@
+import { technologies } from "./technologies"
 import { getCollection } from "astro:content"
 import { newestFirst, yearsWorked } from "./experience"
 
@@ -15,7 +16,4 @@ export const profile = {
 
 export const description = `${profile.name} is a ${profile.title} at ${profile.company} with ${profile.years}+ years of experience building developer tools, voice AI and web applications.`
 
-export const skills = [
-  "TypeScript", "JavaScript", "Node.js", "React", "Next.js", "NestJS",
-  "PostgreSQL", "MySQL", "AWS", "Google Cloud", "Docker", "Tailwind CSS",
-]
+export const skills = technologies.map(tech => tech.name)

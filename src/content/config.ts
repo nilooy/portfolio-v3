@@ -5,6 +5,7 @@ const work = defineCollection({
   schema: z.object({
     company: z.string(),
     role: z.string(),
+    technologies: z.array(z.string()).optional(),
     summary: z.string().optional(),
     dateStart: z.coerce.date(),
     dateEnd: z.union([z.literal("Present"), z.coerce.date()]),

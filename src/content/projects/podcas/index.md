@@ -9,6 +9,8 @@ tags:
 - Node.js
 - PostgreSQL
 - Redis
+- Supabase
+- OpenAI
 - Google Cloud
 - AI
 - Tailwind CSS

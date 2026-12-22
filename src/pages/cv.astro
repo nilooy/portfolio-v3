@@ -18,11 +18,14 @@ const training = [
 ---
 
 <PageLayout title={`${profile.name} — CV`} description={`CV of ${profile.name}, ${profile.title} at ${profile.company} in ${profile.location}. ${profile.years}+ years of experience, technical skills and contact details.`}>
-  <div class="resume mx-auto max-w-screen-md w-full px-5 pt-28 pb-12">
+  <div class="resume mx-auto max-w-screen-lg w-full px-5 pt-32 pb-12">
     <div class="intro">
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white">{profile.name}</h1>
-        <button id="print-cv" class="text-sm font-bold rounded-md px-4 py-2 bg-black text-white dark:bg-white dark:text-black hover:opacity-80">Print / Save PDF</button>
+        <div class="cv-actions">
+          <a class="button" href="/Niloy-CV.pdf" download>Download PDF</a>
+          <button id="print-cv" class="button secondary">Print CV</button>
+        </div>
       </div>
       <p class="title mt-1 text-xl font-bold text-teal-800 dark:text-teal-300">
         {profile.title} at {profile.company}
@@ -40,7 +43,7 @@ const training = [
       <h2>Work experience</h2>
       <WorkList view="cv" />
     </section>
-    <section class="qualifications">
+    <section id="skills" class="qualifications scroll-mt-24">
       <h2>Skills and qualifications</h2>
       <dl>
         <dt>Technologies</dt><dd>{skills.join(", ")}</dd>
@@ -61,13 +64,15 @@ const training = [
   dl { @apply grid mt-4 gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-3; }
   dd { @apply mb-2 sm:mb-0; }
   .contacts { overflow-wrap: anywhere; }
+  .cv-actions { display: flex; gap: .6rem; }
+  .cv-actions .button { min-height: 40px; padding-inline: .85rem; font-size: .875rem; }
   @page { size: A4; margin: 11mm 13mm; background: white; }
   @media print {
     :global(html), :global(body), :global(main) {
       display: block !important; height: auto !important; overflow: visible !important;
       background: white !important; color: #141414 !important; color-scheme: light !important;
     }
-    :global(header), :global(footer), :global(#drawer), #print-cv { display: none !important; }
+    :global(header), :global(footer), :global(#drawer), .cv-actions { display: none !important; }
     .resume { max-width: none; padding: 0; }
     .resume :is(h1,h2,.title) { color: black !important; }
     h1 { font-size: 19pt; line-height: 1.1; }

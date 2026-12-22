@@ -1,8 +1,6 @@
 ---
 import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
-import TopLayout from "@layouts/TopLayout.astro"
-import BottomLayout from "@layouts/BottomLayout.astro"
 import Projects from "@components/Projects"
 import { PROJECTS } from "@consts"
 
@@ -15,14 +13,33 @@ const tags = [...new Set(projects.flatMap(project => project.data.tags))]
 ---
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
-  <TopLayout>
-    <h1 class="animate page-heading text-4xl">
-      {PROJECTS.TITLE}
-    </h1>
-  </TopLayout>
-  <BottomLayout>
-    <div class="animate">
-      <Projects client:load tags={tags} data={projects} />
-    </div>
-  </BottomLayout>
+  <div class="frame projects">
+    <h1 class="page-heading text-4xl">{PROJECTS.TITLE}</h1>
+    <p class="mt-3 text-lg">AI products I co-founded, open-source tools and experiments in 3D graphics.</p>
+    <Projects client:load tags={tags} data={projects} />
+  </div>
 </PageLayout>
+
+<style is:global>
+  .projects { padding-block: 8rem 4rem; }
+  .filter-row, .project-date { display: flex; justify-content: space-between; align-items: center; font-size: .88rem; color: var(--quiet); font-weight: 550; }
+  .filter-row { margin-top: 2rem; }
+  .filter-row button { color: var(--accent); }
+  .filter-row button:disabled { visibility: hidden; }
+  .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .9rem 2rem; }
+  .filters button { font-size: .86rem; padding: .42rem .85rem; border: 1px solid var(--rule); border-radius: 2rem; font-weight: 530; }
+  .filters button:hover, .project-card:hover { border-color: var(--accent); }
+  .filters button[aria-pressed=true] { border-color: var(--button); background: var(--button); color: var(--on-button); }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; }
+  .project-card { display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.6rem; border: 1px solid var(--rule); border-radius: 1rem; }
+  .project-card h2 { font-size: 1.35rem; font-weight: 680; margin-block: .75rem .4rem; }
+  .project-card p { margin-bottom: 1.45rem; line-height: 1.6; font-size: .95rem; }
+  .project-date span { color: var(--accent); font-size: 1.3rem; }
+  .project-icons { display: flex; margin-top: auto; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .project-icons img { object-fit: contain; width: 23px; height: 23px; }
+  .dark .project-icons :is(.nextjs,.openai) { filter: invert(1); }
+  @media(max-width: 640px) {
+    .projects { padding-top: 6.5rem; }
+    .filters button { padding: .4rem .65rem; font-size: .8rem; }
+  }
+</style>

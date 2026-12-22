@@ -1,0 +1,46 @@
+---
+import { technologies } from "@lib/technologies"
+---
+<section id="technologies" aria-labelledby="tech-title">
+  <div class="title-row">
+    <h2 class="section-title" id="tech-title">Technologies</h2>
+    <span class="hint">Search by skill</span>
+  </div>
+  <ul>
+    {technologies.map(({ id, name }) => (
+      <li>
+        <a href={`/search?q=${encodeURIComponent(name)}`} aria-label={`Search for ${name}`}>
+          <img src={`/tech/${id}.svg`} alt="" width="34" height="34" class={id} />
+          <span>{name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section { min-width: 0; scroll-margin-top: 6rem; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.65rem; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: var(--card); }
+  .title-row { display: flex; align-items: baseline; gap: .5rem; justify-content: space-between; }
+  .hint { color: var(--quiet); font-size: .82rem; }
+  a:hover, a:focus-visible { background: var(--wash); outline-offset: -3px; }
+  a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 117px; padding: 1rem .1rem; text-align: center; }
+  li:not(:nth-child(4n)) { border-right: 1px solid var(--rule); }
+  li:nth-child(n+5) { border-top: 1px solid var(--rule); }
+  img { width: 35px; height: 35px; object-fit: contain; }
+  img.javascript, img.typescript { border-radius: 5px; }
+  img.aws, img.docker, img.tailwind { width: 40px; }
+  :global(.dark) .nextjs { filter: invert(1); }
+  :global(.dark) :is(.openai, .mysql, .aws) { filter: brightness(0) invert(1); }
+  span { font-size: .79rem; font-weight: 570; color: var(--ink); letter-spacing: -.015em; }
+  @media (max-width: 1030px) {
+    a { min-height: 111px; }
+    span { font-size: .75rem; }
+  }
+  @media (max-width: 540px) {
+    ul { margin-top: 1.25rem; border-radius: 14px; }
+    a { min-height: 90px; gap: .5rem; padding: .8rem 0; }
+    img { width: 28px; height: 28px; }
+    img.aws, img.docker, img.tailwind { width: 32px; }
+    span { font-size: clamp(.67rem, 3vw, .78rem); line-height: 1.2; }
+  }
+</style>

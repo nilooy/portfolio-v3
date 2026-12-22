@@ -1,0 +1,46 @@
+---
+// Offset the cross sections of a loop to make a ribbon of sound.
+const samples = 184
+const fixed = (x: number) => Number(x.toFixed(2))
+const rings = Array.from({ length: samples }, (_, i) => {
+  const t = (i / samples) * 2 * Math.PI
+  const x = 245 + 131 * Math.cos(t) + 10 * Math.cos(3 * t + 0.6)
+  const y = 206 + 103 * Math.sin(t) + 27 * Math.sin(2 * t - 0.8)
+  const angle = 180 * t / Math.PI + 42 * Math.sin(2 * t - .8)
+  return {
+    x: fixed(x), y: fixed(y),
+    rx: fixed(55 + 21 * Math.cos(3 * t - .9)),
+    ry: fixed(90 + 12 * Math.sin(2 * t)),
+    rotation: `rotate(${fixed(angle)} ${fixed(x)} ${fixed(y)})`,
+  }
+})
+---
+<div class="art" aria-hidden="true">
+  <svg viewBox="0 0 490 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="signal" x1="0%" y1="0%" x2="95%" y2="65%">
+        <stop stop-color="#169ba2"/>
+        <stop offset=".34" stop-color="#00b6a4"/>
+        <stop offset=".67" stop-color="#007eac"/>
+        <stop offset="1" stop-color="#3449be"/>
+      </linearGradient>
+      <mask id="rings" maskUnits="userSpaceOnUse" x="0" y="0" width="490" height="420">
+        <g transform="rotate(-18 245 210)" stroke="white" stroke-width="1.25">
+          {rings.map(({ x, y, rx, ry, rotation }) => <ellipse cx={x} cy={y} rx={rx} ry={ry} transform={rotation}/>)}
+        </g>
+      </mask>
+    </defs>
+    <rect width="490" height="420" mask="url(#rings)" fill="url(#signal)"/>
+  </svg>
+</div>
+<style>
+  .art { position: relative; width: 100%; }
+  .art::before {
+    content: ""; position: absolute; inset: -8% -10%; z-index: -1;
+    background: radial-gradient(ellipse at 40% 40%, #14b8a642, transparent 56%),
+                radial-gradient(ellipse at 70% 65%, #5882ff29, transparent 55%);
+    filter: blur(26px);
+  }
+  .art svg { width: 100%; }
+  :global(.dark) .art svg { filter: brightness(1.43) saturate(.9); }
+</style>

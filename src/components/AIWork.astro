@@ -38,8 +38,9 @@ const wave = Array.from({ length: 125 }, (_, i) => {
 }).join("")
 ---
 
-<section id="ai" tabindex="-1" aria-labelledby="ai-title" class="scroll-mt-20 border-t border-black/10 dark:border-white/20 pt-9 mt-10">
-  <h2 id="ai-title" class="text-2xl font-bold tracking-tight">My work in AI</h2>
+<section id="ai" tabindex="-1" aria-labelledby="ai-title" class="scroll-mt-20">
+  <div class="agent">
+  <h2 id="ai-title" class="section-title">My work in AI</h2>
   <p class="mt-3 leading-relaxed">
     At <a href="/work#telnyx">Telnyx</a>, I help developers build voice agents that can answer a phone call
     and act on what the caller asks. Here’s how three parts of my work fit together.
@@ -78,7 +79,9 @@ const wave = Array.from({ length: 125 }, (_, i) => {
     </div>
   </div>
 
-  <h3 class="font-bold text-xl mt-8">AI tools for creators and developers</h3>
+  </div>
+  <div class="creators">
+  <h3 class="font-bold text-xl">AI tools for creators and developers</h3>
   <p class="mt-2 leading-relaxed">
     At <a href="/work#promptform">Promptform</a>, I integrated APIs for several AI models and built
     a visual editor so customers could customize their apps without writing code.
@@ -112,16 +115,20 @@ const wave = Array.from({ length: 125 }, (_, i) => {
       </div>
     </li>
   </ul>
+  </div>
 </section>
 
 <script>
   // The AI section is part of Home. Reflect the visible section in both menus.
   const ai = document.getElementById("ai")!
-  const nav = document.querySelectorAll<HTMLAnchorElement>('nav a[href="/"], nav a[href="/#ai"]')
+  const tech = document.getElementById("technologies")!
+  const nav = document.querySelectorAll<HTMLAnchorElement>('nav a[href="/"], nav a[href="/#ai"], nav a[href="/#technologies"]')
   let selected = ""
   function highlightSection() {
     const bounds = ai.getBoundingClientRect()
-    const active = bounds.top <= 144 && bounds.bottom > 144 ? "/#ai" : "/"
+    const techBounds = tech.getBoundingClientRect()
+    const active = bounds.top <= 144 && bounds.bottom > 144 ? "/#ai" :
+      techBounds.top <= 144 && techBounds.bottom > 144 ? "/#technologies" : "/"
     if (selected === active) return
     selected = active
     for (const link of nav) {
@@ -168,7 +175,17 @@ const wave = Array.from({ length: 125 }, (_, i) => {
 </script>
 
 <style>
-  h2, h3, h4 { @apply text-black dark:text-white; }
+  #ai { display: grid; grid-template-columns: 1.04fr 1fr; align-items: start; gap: clamp(2.8rem, 6vw, 5.6rem); padding-block: 4rem; border-top: 1px solid var(--rule); }
+  #ai > div { min-width: 0; }
+  .creators > h3 { font-weight: 690; font-size: clamp(1.35rem, 2.2vw, 1.55rem); line-height: 1.36; }
+  .creators p { font-size: .94rem; }
+  .creators h4 { font-size: 1.02rem; }
+  .creators h4 span { font-size: .8rem; color: var(--quiet); letter-spacing: 0; }
+  .creators li + li { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .call { background: var(--card); }
+  @media (max-width: 920px) {
+    #ai { grid-template-columns: 1fr; padding-block: 3rem; }
+  }
   a { @apply underline underline-offset-4 font-bold decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300; }
   .sample {
     @apply text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60;

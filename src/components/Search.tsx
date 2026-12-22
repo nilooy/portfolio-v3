@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For } from "solid-js"
+import { createMemo, createSignal, For, onMount } from "solid-js"
 import Fuse from "fuse.js"
 
 type SearchEntry = {
@@ -12,6 +12,7 @@ type SearchEntry = {
 
 export default function Search({ data }: { data: SearchEntry[] }) {
   const [query, setQuery] = createSignal("")
+  onMount(() => setQuery(new URLSearchParams(location.search).get("q") ?? ""))
   const term = () => query().trim()
   const fuse = new Fuse(data, {
     keys: [{ name: "title", weight: 3 }, "subtitle", "keywords"],
@@ -21,12 +22,20 @@ export default function Search({ data }: { data: SearchEntry[] }) {
   })
   const results = createMemo(() => term().length < 2 ? [] : fuse.search(term()).map(match => match.item))
 
+  function onInput(value: string) {
+    setQuery(value)
+    const url = new URL(location.href)
+    if (value) url.searchParams.set("q", value)
+    else url.searchParams.delete("q")
+    history.replaceState(null, "", url)
+  }
+
   return (
     <div>
-      <label for="site-search" class="block mb-3">Search AI work, experience and projects</label>
+      <label for="site-search" class="block mb-3">Search skills, AI work, experience and projects</label>
       <div class="relative">
-        <input id="site-search" name="search" type="search" value={query()}
-          onInput={event => setQuery(event.currentTarget.value)}
+        <input id="site-search" name="q" type="search" value={query()}
+          onInput={event => onInput(event.currentTarget.value)}
           autocomplete="off" spellcheck={false} placeholder="Try voice AI, Telnyx or Podcas"
           class="w-full px-2.5 py-2 pl-10 rounded text-black dark:text-white bg-black/5 dark:bg-white/15 border border-black/10 dark:border-white/20 focus:outline-teal-600"/>
         <svg aria-hidden="true" class="absolute size-6 left-1.5 top-1/2 -translate-y-1/2 stroke-current">

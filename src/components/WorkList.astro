@@ -8,6 +8,9 @@ interface Props {
 
 const { view = "work" } = Astro.props
 const preview = view === "preview"
+const marks: Record<string, string> = {
+  telnyx: "telnyx.ico", podcas: "podcas.png", promptform: "promptform.jpg", theseus: "theseus.webp",
+}
 const Heading = view === "work" ? "h2" : "h3"
 const entries = await Promise.all((preview ? jobs.slice(0, 4) : jobs).map(async job => ({
   ...job,
@@ -18,6 +21,9 @@ const entries = await Promise.all((preview ? jobs.slice(0, 4) : jobs).map(async 
 <ol class:list={["jobs", view]}>
   {entries.map(({ slug, data, Content }) => (
     <li id={slug} class:list={["job", { current: data.dateEnd === "Present" }]}>
+      {preview && marks[slug] && (
+        <span class={`company-mark mark-${slug}`}><img src={`/companies/${marks[slug]}`} width="44" height="44" alt="" /></span>
+      )}
       <div class="job-heading">
         <Heading>
           {preview ? (
@@ -39,6 +45,9 @@ const entries = await Promise.all((preview ? jobs.slice(0, 4) : jobs).map(async 
             </p>
           ))}
           {Content && <div class="details"><Content /></div>}
+          {view === "work" && data.technologies && (
+            <p class="used">{data.technologies.join(" · ")}</p>
+          )}
         </>
       )}
     </li>
@@ -52,28 +61,36 @@ const entries = await Promise.all((preview ? jobs.slice(0, 4) : jobs).map(async 
   .dates, .location { @apply text-neutral-600 dark:text-neutral-400; font-size: .9rem; }
   .dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .role { display: block; font-size: 1rem; font-weight: 400; }
-  .preview .job { padding: 0 0 1.65rem 1.6rem; }
-  .preview .job:last-child { padding-bottom: 0; }
-  .preview .job:not(:last-child)::before {
-    @apply bg-neutral-200 dark:bg-neutral-800;
-    content: ""; position: absolute; top: .8rem; left: 5px; width: 1px; height: 100%;
+  .preview .job { padding-left: 3.8rem; }
+  .preview .job + .job { border-top: 1px solid var(--rule); margin-top: 1.12rem; padding-top: 1.12rem; }
+  .company-mark { position: absolute; left: 0; width: 44px; height: 44px; background: white; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); overflow: hidden; }
+  .company-mark img { width: 100%; height: 100%; object-fit: contain; }
+  .mark-promptform, .mark-podcas { background: black; }
+  .mark-telnyx img { padding: .24rem; }
+  /* Isolate the Th monogram at the left of the horizontal wordmark. */
+  .mark-theseus { background: #100609; }
+  .mark-theseus img {
+    clip-path: inset(38% 61.5% 37.6% 4%);
+    transform: scale(2.8);
+    transform-origin: 10% 55%;
   }
-  .preview .job::after {
-    @apply bg-white border-neutral-400;
-    content: ""; position: absolute; top: .52rem; left: 0; border-radius: 50%;
-    width: 11px; height: 11px; border-width: 2px;
+  .preview h3 { font-size: 1.12rem; line-height: 1.37; color: var(--ink); font-weight: 730; }
+  .preview .role { color: var(--text); font-size: .94rem; font-weight: 560; letter-spacing: -.015em; margin-top: .15rem; }
+  .preview .dates { color: var(--quiet); font-size: .82rem; font-weight: 480; }
+  .preview a::after { content: ""; position: absolute; inset: 0; }
+  .preview a span { color: var(--quiet); font-weight: 450; font-size: .9rem; }
+  .preview .job:hover a, .preview a:focus-visible, .work .job:target h2 { color: var(--accent); }
+  .summary { color: var(--quiet); margin-top: .38rem; font-size: .91rem; line-height: 1.55; text-wrap: pretty; }
+  @media (max-width: 530px) {
+    .preview .job { padding-left: 3.18rem; }
+    .company-mark { width: 37px; height: 37px; border-radius: 10px; }
+    .preview .role { font-size: .9rem; }
+    .summary { font-size: .9rem; }
   }
-  :global(.dark) .preview .job::after { @apply bg-black border-neutral-500; }
-  .preview .current::after { @apply bg-teal-700 border-teal-700; }
-  :global(.dark) .preview .current::after { @apply bg-teal-400 border-teal-400; }
-  .preview a::after { content: ""; position: absolute; inset: 0 0 1rem; }
-  .preview .job:last-child a::after { bottom: 0; }
-  .preview a span { @apply text-neutral-400; font-size: .85rem; }
-  .preview .job:hover a, .preview a:focus-visible, .work .job:target h2 { @apply text-teal-700 dark:text-teal-300; }
-  .summary { @apply text-neutral-600 dark:text-neutral-400; margin-top: .2rem; font-size: .95rem; }
   .work .job { padding-block: 1.8rem; }
   .work .job + .job, .cv .job + .job { @apply border-t border-black/10 dark:border-white/20; }
   .work h2 { font-size: 1.35rem; }
+  .used { font-weight: 550; color: var(--accent); margin-top: .9rem; font-size: .88rem; }
   .work .role { font-size: 1.1rem; }
   .details { line-height: 1.6; margin-top: .8rem; }
   .details :global(ul) { list-style: disc; padding-left: 1.2em; }

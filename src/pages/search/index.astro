@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content"
-import { jobs } from "@lib/profile"
+import { jobs, skills } from "@lib/profile"
 import { formatMonth } from "@lib/experience"
 import { formatDate } from "@lib/utils"
 import PageLayout from "@layouts/PageLayout.astro"
@@ -14,19 +14,26 @@ const projects = (await getCollection("projects"))
 
 const data = [
   {
+    kind: "CV",
+    href: "/cv#skills",
+    title: "Skills and qualifications",
+    subtitle: skills.join(" · "),
+    keywords: skills,
+  },
+  {
     kind: "Overview",
     href: "/#ai",
     title: "My work in AI",
-    subtitle: "Voice agents, AI editors and open-source tools.",
+    subtitle: "Voice agents, podcast production, presentations and landing pages.",
     keywords: ["AI work", "voice AI", "artificial intelligence", "Agent SDK", "Control Plane", "edge voice layer"],
   },
   ...jobs.map(({ data, slug, body }) => ({
     kind: "Experience",
     href: `/work#${slug}`,
     title: data.company,
-    subtitle: data.role,
+    subtitle: [data.role, ...(data.technologies ?? [])].join(" · "),
     dates: `${formatMonth(data.dateStart)} – ${formatMonth(data.dateEnd)}`,
-    keywords: [data.summary ?? "", body.replace(/\]\([^)]+\)/g, "]")],
+    keywords: [...(data.technologies ?? []), data.summary ?? "", body.replace(/\]\([^)]+\)/g, "]")],
   })),
   ...projects.map(({ data, collection, slug }) => ({
     kind: "Project",

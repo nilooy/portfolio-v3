@@ -4,7 +4,8 @@ role: "Senior Software Engineer"
 dateStart: "07/07/2025"
 dateEnd: "Present"
 location: "Turin, Italy (Remote, full-time)"
-summary: "Developer tools for building, deploying and connecting AI agents to live phone calls."
+summary: "I work on the Agent SDK, deployment CLI and voice layer that connects agents to live calls."
+technologies: ["TypeScript", "Node.js"]
 ---
 
 I help developers build, deploy and run voice agents on Telnyx Edge Compute.
