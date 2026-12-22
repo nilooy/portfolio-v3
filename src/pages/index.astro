@@ -1,16 +1,10 @@
 ---
-import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
 import Container from "@components/Container.astro"
-import ArrowCard from "@components/ArrowCard"
+import AIWork from "@components/AIWork.astro"
 import WorkList from "@components/WorkList.astro"
 import { SOCIALS } from "@consts"
 import { profile, skills, description } from "@lib/profile"
-
-const posts = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3)
 ---
 
 <PageLayout title={`${profile.title} at ${profile.company}`} description={description}>
@@ -34,9 +28,8 @@ const posts = (await getCollection("blog"))
         {profile.company} <span class="mx-1 font-normal" aria-hidden="true">·</span> {profile.location}
       </p>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed">
-        I build tools that help developers take a voice agent from TypeScript code to a live phone call.
-        At Telnyx, I work on the Agent SDK, Agent Control Plane and edge voice layer.
-        In {profile.years}+ years as an engineer, I’ve also built live streaming tools for conferences
+        I build developer tools for <a class="underline underline-offset-4 decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300" href="#ai">voice AI</a> at Telnyx.
+        In {profile.years}+ years as a software engineer, I’ve built live streaming tools for conferences
         and co-founded Podcas, TurboSite and Motionit.ai.
       </p>
       <div class="mt-6 flex items-center flex-wrap gap-3">
@@ -52,23 +45,13 @@ const posts = (await getCollection("blog"))
         <WorkList view="preview" />
         <a class="more mt-6 ml-6" href="/work" aria-label="Show more work experience">Show more <span aria-hidden="true">→</span></a>
       </section>
+      <AIWork />
       <section class="block-section">
         <h2>Technologies</h2>
         <ul class="mt-4 flex flex-wrap gap-2">
           {skills.map(skill => <li class="rounded border border-black/15 dark:border-white/20 text-sm py-1 px-2.5">{skill}</li>)}
         </ul>
       </section>
-      {posts.length > 0 && (
-        <section class="block-section">
-          <div class="flex items-center justify-between mb-4">
-            <h2>Writing</h2>
-            <a class="more" href="/blog">All posts →</a>
-          </div>
-          <ul class="space-y-4">
-            {posts.map(post => <li><ArrowCard entry={post} /></li>)}
-          </ul>
-        </section>
-      )}
       <section id="contact" class="block-section scroll-mt-20">
         <h2>Get in touch</h2>
         <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">

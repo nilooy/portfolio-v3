@@ -6,7 +6,7 @@ type SearchEntry = {
   href: string
   title: string
   subtitle: string
-  dates: string
+  dates?: string
   keywords: string[]
 }
 
@@ -23,11 +23,11 @@ export default function Search({ data }: { data: SearchEntry[] }) {
 
   return (
     <div>
-      <label for="site-search" class="block mb-3">Search work experience, projects and posts</label>
+      <label for="site-search" class="block mb-3">Search AI work, experience and projects</label>
       <div class="relative">
         <input id="site-search" name="search" type="search" value={query()}
           onInput={event => setQuery(event.currentTarget.value)}
-          autocomplete="off" spellcheck={false} placeholder="Try Telnyx, voice or Supabase"
+          autocomplete="off" spellcheck={false} placeholder="Try voice AI, Telnyx or Podcas"
           class="w-full px-2.5 py-2 pl-10 rounded text-black dark:text-white bg-black/5 dark:bg-white/15 border border-black/10 dark:border-white/20 focus:outline-teal-600"/>
         <svg aria-hidden="true" class="absolute size-6 left-1.5 top-1/2 -translate-y-1/2 stroke-current">
           <use href="/ui.svg#search"/>
@@ -42,7 +42,7 @@ export default function Search({ data }: { data: SearchEntry[] }) {
         <For each={results()}>{result => (
           <li>
             <a href={result.href} class="block p-4 border rounded-lg hover:bg-black/5 dark:hover:bg-white/10 border-black/15 dark:border-white/20">
-              <span class="text-sm">{result.kind} · {result.dates}</span>
+              <span class="text-sm">{result.kind}{result.dates && ` · ${result.dates}`}</span>
               <span class="block font-semibold mt-2 text-black dark:text-white">{result.title} →</span>
               <span class="text-sm">{result.subtitle}</span>
             </a>

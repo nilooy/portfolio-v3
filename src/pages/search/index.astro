@@ -9,13 +9,17 @@ import BottomLayout from "@layouts/BottomLayout.astro"
 import Search from "@components/Search"
 import { SEARCH } from "@consts"
 
-const posts = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-
 const projects = (await getCollection("projects"))
-  .filter(post => !post.data.draft)
+  .filter(project => !project.data.draft)
 
 const data = [
+  {
+    kind: "Overview",
+    href: "/#ai",
+    title: "My work in AI",
+    subtitle: "Voice agents, AI editors and open-source tools.",
+    keywords: ["AI work", "voice AI", "artificial intelligence", "Agent SDK", "Control Plane", "edge voice layer"],
+  },
   ...jobs.map(({ data, slug, body }) => ({
     kind: "Experience",
     href: `/work#${slug}`,
@@ -24,8 +28,8 @@ const data = [
     dates: `${formatMonth(data.dateStart)} – ${formatMonth(data.dateEnd)}`,
     keywords: [data.summary ?? "", body.replace(/\]\([^)]+\)/g, "]")],
   })),
-  ...[...posts, ...projects].map(({ data, collection, slug }) => ({
-    kind: collection === "blog" ? "Post" : "Project",
+  ...projects.map(({ data, collection, slug }) => ({
+    kind: "Project",
     href: `/${collection}/${slug}`,
     title: data.title,
     subtitle: data.summary,
@@ -43,8 +47,8 @@ const data = [
   </TopLayout>
   <BottomLayout>
     <div class="animate">
-      <noscript>Search needs JavaScript. Browse <a class="underline" href="/work">experience</a>,
-        <a class="underline" href="/projects">projects</a> or <a class="underline" href="/blog">writing</a>.</noscript>
+      <noscript>Search needs JavaScript. Browse <a class="underline" href="/work">experience</a> or
+        <a class="underline" href="/projects">projects</a>.</noscript>
       <Search client:load data={data}/>
     </div>
   </BottomLayout>

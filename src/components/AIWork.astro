@@ -1,0 +1,189 @@
+---
+const layers = [
+  {
+    id: "audio",
+    label: "Voice layer",
+    heading: "How does the agent hear the caller?",
+    detail: "I work on the edge voice layer at Telnyx. It streams audio from a live phone call to the agent and carries the agent’s reply back to the caller.",
+  },
+  {
+    id: "memory",
+    label: "Agent SDK",
+    heading: "How does it remember the request?",
+    detail: "I contribute to the Telnyx Agent SDK. It lets developers save conversation history, keep state between calls and schedule tasks in TypeScript. Here, the agent could schedule the callback for ten.",
+  },
+  {
+    id: "deploy",
+    label: "Control Plane",
+    heading: "How does the agent go live?",
+    detail: "I work on the Agent Control Plane and its command-line tool, telnyx-acp. Developers use it to deploy and manage their voice agents on Telnyx Edge Compute.",
+  },
+]
+
+// A stylized speech waveform for the example, drawn once at build time.
+const peaks = [[10, 11], [17, 18], [31, 9], [42, 23], [51, 15], [72, 12], [82, 22], [95, 10], [108, 16], [114, 7]]
+const wave = Array.from({ length: 125 }, (_, i) => {
+  const envelope = Math.max(...peaks.map(([center, height]) => height * Math.exp(-(((i - center) / 4) ** 2))))
+  const h = 1 + envelope * (.32 + .68 * Math.abs(Math.sin(i * 5.2)))
+  return `M${2 + i * 4} ${(25 - h).toFixed(1)}v${(2 * h).toFixed(1)}`
+}).join("")
+---
+
+<section id="ai" tabindex="-1" aria-labelledby="ai-title" class="scroll-mt-20 border-t border-black/10 dark:border-white/20 pt-9 mt-10">
+  <h2 id="ai-title" class="text-2xl font-bold tracking-tight">My work in AI</h2>
+  <p class="mt-3 leading-relaxed">
+    At <a href="/work#telnyx">Telnyx</a>, I help developers build voice agents that can answer a phone call
+    and act on what the caller asks. Here’s how three parts of my work fit together.
+  </p>
+
+  <div class="call mt-5 rounded-xl border border-teal-900/20 dark:border-teal-300/25 overflow-hidden">
+    <div class="sample p-5 sm:px-7 sm:py-6">
+      <div class="flex items-center gap-2 text-sm font-bold">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3h3l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v3c0 1.3-1 2.2-2.4 2C10 20 4 14 3 5.4 2.8 4 3.7 3 5 3Z"/>
+          <path d="M14 3a8 8 0 0 1 7 7M14 7a4 4 0 0 1 3 3"/>
+        </svg>
+        Example call
+      </div>
+      <p class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-black dark:text-white">“Can you call me back tomorrow at ten?”</p>
+      <svg class="mt-3 w-full h-11 sm:h-14" aria-hidden="true" viewBox="0 0 500 50" preserveAspectRatio="none">
+        <path d={wave} stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div role="tablist" aria-label="How the voice agent works" hidden>
+      {layers.map(({id, label}, i) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={`layer-${id}`}
+          aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <div class="layers">
+      {layers.map(({id, heading, detail}) => (
+        <div id={`layer-${id}`} class="layer">
+          <h3 class="font-bold text-lg">{heading}</h3>
+          <p class="mt-1 leading-relaxed">{detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <h3 class="font-bold text-xl mt-8">AI tools for creators and developers</h3>
+  <p class="mt-2 leading-relaxed">
+    At <a href="/work#promptform">Promptform</a>, I integrated APIs for several AI models and built
+    a visual editor so customers could customize their apps without writing code.
+  </p>
+  <ul class="mt-5 space-y-5">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/>
+      </svg>
+      <div>
+        <h4>From script to podcast</h4>
+        <p>As co-founder and CTO of <a href="/projects/podcas">Podcas</a>, I led development of an editor where creators could revise a script, assign up to four voices and publish an episode.</p>
+      </div>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 9v11M14 13h3M14 16h2"/>
+      </svg>
+      <div>
+        <h4>From brief to layout</h4>
+        <p>I co-founded <a href="/projects/motionit">Motionit.ai</a> and built a tool that generates slides from a brief. At <a href="/projects/turbosite">TurboSite</a>, I designed a drag-and-drop editor so teams could reshape an AI-generated landing page before publishing it.</p>
+      </div>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>
+        <rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/>
+      </svg>
+      <div>
+        <h4>From plain English to a diagram</h4>
+        <p>I built <a href="/projects/flowgpt">FlowGPT</a>, an open-source editor that turns a description into a Mermaid diagram. It checks the generated syntax and lets people revisit earlier drafts in their browser.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<script>
+  // The AI section is part of Home. Reflect the visible section in both menus.
+  const ai = document.getElementById("ai")!
+  const nav = document.querySelectorAll<HTMLAnchorElement>('nav a[href="/"], nav a[href="/#ai"]')
+  let selected = ""
+  function highlightSection() {
+    const bounds = ai.getBoundingClientRect()
+    const active = bounds.top <= 144 && bounds.bottom > 144 ? "/#ai" : "/"
+    if (selected === active) return
+    selected = active
+    for (const link of nav) {
+      if (link.getAttribute("href") === active) link.setAttribute("aria-current", "location")
+      else link.removeAttribute("aria-current")
+    }
+  }
+  highlightSection()
+  window.addEventListener("scroll", highlightSection, { passive: true })
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("#ai [role=tab]"))
+  const panels = document.querySelectorAll<HTMLElement>("#ai .layer")
+
+  function selectLayer(index: number) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index))
+      tab.tabIndex = i === index ? 0 : -1
+      panels[i].hidden = i !== index
+    })
+  }
+
+  tabs.forEach((tab, i) => {
+    const panel = panels[i]
+    panel.setAttribute("role", "tabpanel")
+    panel.setAttribute("aria-labelledby", tab.id)
+    panel.tabIndex = 0
+    tab.addEventListener("click", () => selectLayer(i))
+    tab.addEventListener("keydown", event => {
+      const keys: Record<string, number> = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }
+      if (!(event.key in keys)) return
+      event.preventDefault()
+      const next = keys[event.key]
+      selectLayer(next)
+      tabs[next].focus()
+    })
+  })
+  selectLayer(0)
+  document.querySelector("#ai [role=tablist]")?.removeAttribute("hidden")
+</script>
+
+<style>
+  h2, h3, h4 { @apply text-black dark:text-white; }
+  a { @apply underline underline-offset-4 font-bold decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300; }
+  .sample {
+    @apply text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60;
+    background-image: radial-gradient(circle, rgb(13 148 136 / .16) 1px, transparent 1px);
+    background-size: 15px 15px;
+  }
+  [role="tablist"]:not([hidden]) {
+    grid-template-columns: 1fr 1fr 1.15fr;
+    @apply grid border-b border-black/10 dark:border-white/20;
+  }
+  button { @apply py-3 px-0.5 text-[13px] min-[360px]:text-sm sm:text-base font-bold border-b-2 border-transparent hover:bg-teal-500/10; }
+  @media (min-width: 430px) { [role="tablist"]:not([hidden]) { grid-template-columns: repeat(3, 1fr); } }
+  button[aria-selected="true"] { @apply text-teal-800 dark:text-teal-300 border-teal-700 dark:border-teal-300; }
+  button:focus-visible, .layer:focus-visible { @apply outline outline-2 -outline-offset-4 outline-teal-600; }
+  .layer { @apply px-5 py-5 sm:px-7; }
+  li { @apply flex items-start gap-3 leading-relaxed; }
+  li svg {
+    @apply size-6 shrink-0 text-teal-700 dark:text-teal-300;
+    stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  }
+  h4 { @apply font-bold mb-1; }
+  @media print {
+    #ai [role="tablist"] { display: none; }
+    .layer[hidden] { display: block; }
+  }
+</style>

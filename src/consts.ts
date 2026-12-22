@@ -13,12 +13,6 @@ export const WORK: Page = {
   DESCRIPTION: "Engineering and founder roles in developer tools, AI, communications and web applications.",
 }
 
-// Blog Page
-export const BLOG: Page = {
-  TITLE: "Blog",
-  DESCRIPTION: "Technical notes by Md Rezwan Ferdous Niloy on web development and databases.",
-}
-
 // Projects Page 
 export const PROJECTS: Page = {
   TITLE: "Projects",
@@ -28,7 +22,7 @@ export const PROJECTS: Page = {
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
-  DESCRIPTION: "Search work experience, projects and posts by keyword.",
+  DESCRIPTION: "Search AI work, experience and projects by keyword.",
 }
 
 // Links
@@ -42,12 +36,12 @@ export const LINKS: Links = [
     HREF: "/work",
   },
   {
+    TEXT: "AI work",
+    HREF: "/#ai",
+  },
+  {
     TEXT: "CV",
     HREF: "/cv",
-  },
-  { 
-    TEXT: "Blog", 
-    HREF: "/blog", 
   },
   { 
     TEXT: "Projects", 
