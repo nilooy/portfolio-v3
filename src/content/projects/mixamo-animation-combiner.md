@@ -1,15 +1,15 @@
 ---
 title: "Mixamo Animation Combiner"
-summary: "Opensource app to Combine multiple animations and 3d model into a sinngle file to save hours of work"
+summary: "A browser tool for combining a 3D character and multiple animations in one file."
 date: "Dec 2020"
 draft: false
 tags:
 - React
-- Webgl
+- WebGL
 - Productivity
-- Opensource
+- Open source
 demoUrl: https://nilooy.github.io/character-animation-combiner/
 repoUrl: https://github.com/nilooy/character-animation-combiner
 ---
 
-It's an opensource project done to save hours of work to combine animations downloaded from mixamo site in blender. It can import models in 3 different format and after addiing animations, the file can be downloaded in 2 different formats.
+Import a character model, add animation clips and export the combined result. This replaces the manual process of merging each clip in Blender.

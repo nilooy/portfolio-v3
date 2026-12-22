@@ -1,48 +1,99 @@
 ---
-import { getCollection } from "astro:content"
+import { jobs } from "@lib/profile"
+import { formatMonth } from "@lib/experience"
 
-const collection = await getCollection("work")
-
-collection.sort((a, b) => new Date(b.data.dateStart).getTime() - new Date(a.data.dateStart).getTime())
-
-const work = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await item.render()
-    return { ...item, Content }
-  })
-)
-
-function formatWorkDate(input: Date | string) {
-  if (typeof input === "string") return input
-
-  const month = input.toLocaleDateString("en-US", {
-    month: "short",
-  })
-
-  const year = new Date(input).getFullYear()
-  return `${month} ${year}`
+interface Props {
+  view?: "preview" | "work" | "cv"
 }
 
-const { isCompact } = Astro.props;
+const { view = "work" } = Astro.props
+const preview = view === "preview"
+const Heading = view === "work" ? "h2" : "h3"
+const entries = await Promise.all((preview ? jobs.slice(0, 4) : jobs).map(async job => ({
+  ...job,
+  Content: preview ? null : (await job.render()).Content,
+})))
 ---
 
-<ul>
-  { 
-    work.map((entry) => (
-      <li class="animate border-b border-black/10 dark:border-white/25 py-2 first-of-type:mt-0 first-of-type:pt-0 last-of-type:border-none">
-        <div class="text-sm uppercase mb-4">
-          {formatWorkDate(entry.data.dateStart)} - {formatWorkDate(entry.data.dateEnd)}
-        </div>
-        <div class="text-black dark:text-white font-semibold">
-          {entry.data.company}
-        </div>
-        <div class="text-sm font-semibold">
-          {entry.data.role}
-        </div>
-        <article class={`prose dark:prose-invert ${isCompact ? 'pb-2' : ''}`}>
-          <entry.Content />
-        </article>
-      </li>
-    ))
+<ol class:list={["jobs", view]}>
+  {entries.map(({ slug, data, Content }) => (
+    <li id={slug} class:list={["job", { current: data.dateEnd === "Present" }]}>
+      <div class="job-heading">
+        <Heading>
+          {preview ? (
+            <a href={`/work#${slug}`}>{data.company} <span aria-hidden="true">↗</span></a>
+          ) : data.company}
+          <span class="role">{data.role}</span>
+        </Heading>
+        <span class="dates">{formatMonth(data.dateStart)} – {formatMonth(data.dateEnd)}</span>
+      </div>
+      {preview ? (
+        data.summary && <p class="summary">{data.summary}</p>
+      ) : (
+        <>
+          {view === "work" && data.location && <p class="location">{data.location}</p>}
+          {view === "work" && data.timeline?.map(period => (
+            <p class="location">
+              {formatMonth(period.dateStart)} – {formatMonth(period.dateEnd)} · {period.location}
+              {period.description && ` · ${period.description}`}
+            </p>
+          ))}
+          {Content && <div class="details"><Content /></div>}
+        </>
+      )}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .job { position: relative; scroll-margin-top: 6rem; }
+  .job-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; }
+  .job-heading :is(h2,h3) { @apply text-black dark:text-white; font-weight: 700; font-size: 1.125rem; }
+  .dates, .location { @apply text-neutral-600 dark:text-neutral-400; font-size: .9rem; }
+  .dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .role { display: block; font-size: 1rem; font-weight: 400; }
+  .preview .job { padding: 0 0 1.65rem 1.6rem; }
+  .preview .job:last-child { padding-bottom: 0; }
+  .preview .job:not(:last-child)::before {
+    @apply bg-neutral-200 dark:bg-neutral-800;
+    content: ""; position: absolute; top: .8rem; left: 5px; width: 1px; height: 100%;
   }
-</ul>
+  .preview .job::after {
+    @apply bg-white border-neutral-400;
+    content: ""; position: absolute; top: .52rem; left: 0; border-radius: 50%;
+    width: 11px; height: 11px; border-width: 2px;
+  }
+  :global(.dark) .preview .job::after { @apply bg-black border-neutral-500; }
+  .preview .current::after { @apply bg-teal-700 border-teal-700; }
+  :global(.dark) .preview .current::after { @apply bg-teal-400 border-teal-400; }
+  .preview a::after { content: ""; position: absolute; inset: 0 0 1rem; }
+  .preview .job:last-child a::after { bottom: 0; }
+  .preview a span { @apply text-neutral-400; font-size: .85rem; }
+  .preview .job:hover a, .preview a:focus-visible, .work .job:target h2 { @apply text-teal-700 dark:text-teal-300; }
+  .summary { @apply text-neutral-600 dark:text-neutral-400; margin-top: .2rem; font-size: .95rem; }
+  .work .job { padding-block: 1.8rem; }
+  .work .job + .job, .cv .job + .job { @apply border-t border-black/10 dark:border-white/20; }
+  .work h2 { font-size: 1.35rem; }
+  .work .role { font-size: 1.1rem; }
+  .details { line-height: 1.6; margin-top: .8rem; }
+  .details :global(ul) { list-style: disc; padding-left: 1.2em; }
+  .details :global(li) { margin-top: .3em; padding-left: .1em; }
+  .details :global(p + ul), .details :global(ul + p) { margin-top: .6em; }
+  .details :global(a) { @apply text-teal-800 dark:text-teal-300; text-decoration: underline; text-underline-offset: .15em; }
+  .details :global(code) { font-size: .9em; }
+  .cv .job { padding-block: 1.1rem; }
+  .cv .details { margin-top: .4rem; font-size: .95rem; }
+  @media screen and (max-width: 620px) {
+    .job-heading { flex-direction: column; }
+    .dates { font-size: .84rem; }
+  }
+  @media print {
+    .cv .job { padding-block: 2mm; break-inside: avoid; border-color: #ccc !important; }
+    .cv .job-heading :is(h2,h3) { font-size: 10.5pt; color: black !important; }
+    .cv .role { display: inline; font-size: 9.5pt; }
+    .cv .role::before { content: "  ·  "; white-space: pre; }
+    .cv .dates { font-size: 9pt; color: #333 !important; }
+    .cv .details { margin-top: .65mm; font-size: 9.5pt; line-height: 1.28; }
+    .cv .details :global(a) { text-decoration: none; color: black !important; }
+  }
+</style>

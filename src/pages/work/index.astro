@@ -1,20 +1,22 @@
 ---
-import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
-import TopLayout from "@layouts/TopLayout.astro"
-import BottomLayout from "@layouts/BottomLayout.astro"
-import { WORK } from "@consts"
-
+import Container from "@components/Container.astro"
 import WorkList from "@components/WorkList.astro"
+import { WORK } from "@consts"
+import { profile, description } from "@lib/profile"
 ---
 
-<PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
-  <TopLayout>
-    <div class="animate page-heading">
-      {WORK.TITLE}
-    </div>
-  </TopLayout>
-  <BottomLayout>
-    <WorkList/>
-  </BottomLayout>
+<PageLayout title={WORK.TITLE} description={description}>
+  <div class="pt-28 pb-8">
+    <Container size="md">
+      <div class="border-b border-black/15 dark:border-white/20 pb-7">
+        <h1 class="page-heading text-4xl">{WORK.TITLE}</h1>
+        <div class="mt-3 flex flex-wrap justify-between gap-2">
+          <p>{profile.years}+ years in software engineering · {profile.location}</p>
+          <a class="font-bold underline underline-offset-4" href="/cv">View CV →</a>
+        </div>
+      </div>
+      <section aria-label="Roles"><WorkList /></section>
+    </Container>
+  </div>
 </PageLayout>

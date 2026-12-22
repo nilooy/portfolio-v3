@@ -1,13 +1,13 @@
 ---
-title: "Real Time Diamond Render"
-summary: "A RealTime Diamond Renderer for web with 11 different models example"
+title: "Real-Time Diamond Renderer"
+summary: "A real-time 3D diamond renderer built with React and Babylon.js."
 date: "Jun 2018"
 draft: false
 tags:
 - React
-- Webgl
-- Opensource
+- WebGL
+- Open source
 repoUrl: https://github.com/nilooy/react-babylonjs-diamond-render-refraction
 ---
 
-It's an opensource project done to save hours of work to combine animations downloaded from mixamo site in blender. It can import models in 3 different format and after addiing animations, the file can be downloaded in 2 different formats.
+The demo renders 11 diamond models in the browser. It uses Babylon.js materials, reflection and refraction to show how light travels through each cut.

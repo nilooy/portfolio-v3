@@ -3,14 +3,14 @@ import type { Site, Page, Links, Socials } from "@types"
 // Global
 export const SITE: Site = {
   TITLE: "Niloy",
-  DESCRIPTION: "I'm a Senior Fullstack Engineer",
-  AUTHOR: "niloy",
+  DESCRIPTION: "Senior Software Engineer at Telnyx working on developer tools, voice AI and web applications.",
+  AUTHOR: "Md Rezwan Ferdous Niloy",
 }
 
 // Work Page
 export const WORK: Page = {
-  TITLE: "Experiences",
-  DESCRIPTION: "Places I have worked.",
+  TITLE: "Work experience",
+  DESCRIPTION: "Engineering and founder roles in developer tools, AI, communications and web applications.",
 }
 
 // Blog Page
@@ -41,6 +41,10 @@ export const LINKS: Links = [
     TEXT: "Experience", 
     HREF: "/work",
   },
+  {
+    TEXT: "CV",
+    HREF: "/cv",
+  },
   { 
     TEXT: "Blog", 
     HREF: "/blog", 
@@ -60,7 +64,7 @@ export const SOCIALS: Socials = [
     HREF: "mailto:nilooy.dev@gmail.com",
   },
   { 
-    NAME: "Github",
+    NAME: "GitHub",
     ICON: "github",
     TEXT: "nilooy",
     HREF: "https://github.com/nilooy"

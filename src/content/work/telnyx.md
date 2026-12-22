@@ -1,12 +1,15 @@
 ---
 company: "Telnyx"
-role: "Senior Frontend Software Engineer"
+role: "Senior Software Engineer"
 dateStart: "07/07/2025"
 dateEnd: "Present"
+summary: "Developer tools for building, deploying and connecting AI agents to live phone calls."
 ---
 
-Working on the front-facing components of Telnyx, maintaining their main website, developer documentation, and Node.js SDK. Contributing to the user experience and developer tools that power Telnyx's communication platform.
+I help developers build, deploy and run voice agents on Telnyx Edge Compute.
 
-- Maintaining and enhancing Telnyx's main website for optimal user experience and performance.
-- Developing and updating comprehensive developer documentation to support the developer community.
-- Contributing to the Node.js SDK development and maintenance for seamless API integration.
+- Contribute to the **[Telnyx Agent SDK](https://telnyx.com/products/agentsdk)** for TypeScript agents that retain state, remember conversations and schedule tasks.
+- Develop tooling for the **[Agent Control Plane](https://developers.telnyx.com/docs/agents)** and its `telnyx-acp` CLI for deploying and managing agents.
+- Work on the **[Edge voice layer](https://developers.telnyx.com/docs/agent-sdk/contract/entry-points)** that streams live call audio between callers and agents.
+
+I also contribute to the Node.js SDK, developer documentation and the Telnyx website.

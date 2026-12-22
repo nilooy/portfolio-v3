@@ -52,7 +52,7 @@ import Container from "@components/Container.astro"
         </svg>
       </button>
 
-      <button id="header-drawer-button" aria-label={`Toggle drawer open and closed`} class={cn("flex md:hidden", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out")}>
+      <button id="header-drawer-button" aria-controls="drawer" aria-expanded="false" aria-label={`Toggle drawer open and closed`} class={cn("flex md:hidden", "size-9 rounded-full p-2 items-center justify-center", "bg-transparent hover:bg-black/5 dark:hover:bg-white/20", "stroke-current hover:stroke-black hover:dark:stroke-white", "border border-black/10 dark:border-white/25", "transition-colors duration-300 ease-in-out")}>
         <svg id="drawer-open" class="size-full">
           <use href="/ui.svg#menu"></use>
         </svg>
@@ -89,6 +89,8 @@ import Container from "@components/Container.astro"
     const drawerButton = document.getElementById("header-drawer-button")
     drawer?.classList.toggle("open")
     drawerButton?.classList.toggle("open")
+    drawerButton?.setAttribute("aria-expanded", String(drawer?.classList.contains("open")))
+    drawer?.toggleAttribute("inert", !drawer.classList.contains("open"))
   }
 
   function initializeDrawerButton() {
@@ -96,6 +98,5 @@ import Container from "@components/Container.astro"
     drawerButton?.addEventListener("click", toggleDrawer)
   }
 
-  document.addEventListener("astro:after-swap", initializeDrawerButton)
   initializeDrawerButton()
 </script>

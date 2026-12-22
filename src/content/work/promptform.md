@@ -1,11 +1,10 @@
 ---
 company: "Promptform"
-role: "Senior Fullstack Engineer (Contract)"
+role: "Senior Full Stack Engineer (Contract)"
 dateStart: "01/01/2024"
-dateEnd: "Present"
+dateEnd: "July 2025"
+location: "Turin, Italy (Remote)"
+summary: "Visual editing tools for building AI applications without code."
 ---
 
-Contributed to the development of Promptform, a no-code AI platform. Designed and implemented a visual website editor for tenants, streamlining the process of building AI applications without code.
-
-- Designed and developed a tenant visual editor, enhancing the ease of building no-code AI applications.
-- Optimized platform functionality, improving user experience and overall performance.
+Designed and built a visual editor that let customers customize the interface of their AI applications without writing code.

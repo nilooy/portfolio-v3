@@ -1,172 +1,83 @@
 ---
-import "@styles/global.css"
-import { getCollection } from "astro:content"
-import { SITE, SOCIALS } from "@consts"
-import BaseHead from "@components/BaseHead.astro"
+import PageLayout from "@layouts/PageLayout.astro"
 import WorkList from "@components/WorkList.astro"
+import { SOCIALS } from "@consts"
+import { profile, skills, description } from "@lib/profile"
 
-const posts = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0,3)
-
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0,3)
-
-const stack = [
-  { 
-    text: "Javascript", 
-    icon: "devicon:javascript", 
-  },
-  { 
-    text: "Typescript", 
-    icon: "devicon:typescript",
-  },
-  { 
-    text: "React.js", 
-    icon: "logos:react", 
-  },
-  { 
-    text: "Next.js", 
-    icon: "cib:next-js", 
-  },
-  { 
-    text: "Node.js", 
-    icon: "vscode-icons:file-type-node", 
-  },
-    {
-        text: "Nest.js",
-        icon: "logos:nestjs",
-    },
-  { 
-    text: "Postgresql", 
-    icon: "devicon:postgresql", 
-  },
-  { 
-    text: "Mysql", 
-    icon: "skill-icons:mysql-light", 
-  },
-  { 
-    text: "Google Cloud", 
-    icon: "devicon:googlecloud", 
-  },
-  { 
-    text: "Tailwind", 
-    icon: "vscode-icons:file-type-tailwind", 
-  },
+const contacts = [
+  { TEXT: "+31 6 85251384", HREF: "tel:+31685251384" },
+  ...SOCIALS.map(({ NAME, TEXT, HREF }) => ({
+    TEXT: NAME === "Email" ? TEXT : HREF.replace(/^https:\/\/(www\.)?/, ""),
+    HREF,
+  })),
 ]
-
-const infos = [
-{
-NAME: 'Location',
-TEXT: 'Amsterdam, Netherlands'
-},
-{
-NAME: 'Cell',
-TEXT: '+31685251384',
-HREF: 'tel:+31685251384'
-},
-...SOCIALS, 
- 
+const training = [
+  "Ethical Hacking with JavaScript", "React: Managing Complex Interactions",
+  "Docker on AWS", "Migrating from REST to GraphQL", "Advanced Node.js",
 ]
 ---
 
-<!doctype html>
-<html lang="en" class="light">
-  <head>
-    <BaseHead title={`${'CV'} | ${SITE.TITLE}`} description={''} />
-  </head>
-  <body>
-    <main>
-        <div class="max-w-screen-md m-auto flex my-20" title="Home">
-            <div class="w-[70%] border-r pr-2">
-                <!-- HERO -->
-                <section class="relative h-auto w-full mt-4">
-                    <div>
-                        <h1 class="text-2xl">Md Rezwan Ferdous Niloy</h1>
-                        <p class="text-xl font-bold">Senior Frontend Software Engineer @ Telnyx</p>
-                        <p class="text-sm my-2">
-                            As a Senior Frontend Software Engineer at Telnyx with over 7 years in tech, I specialize in developing innovative web applications and developer tools. My expertise in the JavaScript ecosystem and experience maintaining large-scale platforms showcases my passion for creating exceptional user experiences and empowering developer communities.
-                        </p>
-                    </div>
-                    
-              
-              
-                <div class="relative bg-white dark:bg-black">
-                  <div class="mx-auto mt-4 space-y-24 pb-16">
-              
-                    <!-- Work Section -->
-                    <section>
-                      <div class="space-y-4">
-                        <div class="flex justify-between">
-                          <p class="font-semibold text-black dark:text-white">
-                            Experiences
-                          </p>
-                        </div>
-                        <ul class="space-y-4">
-                            <WorkList isCompact={true}/>
-                        </ul>
-                      </div>
-                    </section>
-    
-                    
-                  </div>
-                </div>
-                </div>
-            <div class="w-[30%] pl-4">
-                <div class="grid grid-cols-6 gap-y-1 mt-4 auto-cols-min text-[13px]">
-                    {infos.map(info => (
-                      <div class="col-span-2 flex items-center gap-1">
-                        <span class="whitespace-nowrap">
-                          {info.NAME}
-                        </span>
-                      </div>
-                      <div class="col-span-4">
-                        <a href={info.HREF} target="_blank" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-                          <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                            {info.TEXT}
-                          </span>
-                        </a>
-                      </div>
-                    ))}
-                </div>
-                <div class="mt-4">
-                    <p class="text-md font-bold">Skills</strong>
-                    <ul class="list-disc ml-2">
-                      {stack.map(item => (
-                          <li class="text-sm">{item.text}</li>
-                      ))}
-                    </ul>
-                </div>
+<PageLayout title={`${profile.name} — CV`} description={description}>
+  <div class="resume mx-auto max-w-screen-md w-full px-5 pt-28 pb-12">
+    <div class="intro">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white">{profile.name}</h1>
+        <button id="print-cv" class="text-sm font-bold rounded-md px-4 py-2 bg-black text-white dark:bg-white dark:text-black hover:opacity-80">Print / Save PDF</button>
+      </div>
+      <p class="title mt-1 text-xl font-bold text-teal-800 dark:text-teal-300">
+        {profile.title} at {profile.company}
+      </p>
+      <ul class="contacts mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <li>{profile.location}</li>
+        {contacts.map(link => <li><a href={link.HREF} class="underline underline-offset-2">{link.TEXT}</a></li>)}
+      </ul>
+      <p class="bio mt-5 leading-relaxed">
+        I’m a software engineer with {profile.years}+ years of experience in developer tools, voice AI and web applications.
+        I co-founded TurboSite and Motionit.ai and built live streaming tools for virtual events.
+      </p>
+    </div>
+    <section>
+      <h2>Work experience</h2>
+      <WorkList view="cv" />
+    </section>
+    <section class="qualifications">
+      <h2>Skills and qualifications</h2>
+      <dl>
+        <dt>Technologies</dt><dd>{skills.join(", ")}</dd>
+        <dt>Certifications</dt><dd>{training.join(" · ")}</dd>
+        <dt>Languages</dt><dd>English (fluent) · Italian (professional)</dd>
+      </dl>
+    </section>
+  </div>
+</PageLayout>
 
-                <div class="mt-4">
-                    <p class="text-md font-bold">Certifications</strong>
-                    <ul class="list-disc ml-2">
-                          <li class="text-sm">Ethical Hacking with JavaScript</li>
-                          <li class="text-sm">React: Managing Complex</li>
-                          <li class="text-sm">Interactions</li>
-                          <li class="text-sm">Docker on AWS</li>
-                          <li class="text-sm">Migrating from REST to GraphQL</li>
-                          <li class="text-sm">Advanced Node.js</li>
-                    </ul>
-                </div>
+<script>
+  document.querySelector("#print-cv")?.addEventListener("click", () => window.print())
+</script>
 
-                <div class="mt-4">
-                    <p class="text-md font-bold">Skills</strong>
-                    <ul class="list-disc ml-2">
-                          <li class="text-sm">English (Fluent)</li>
-                          <li class="text-sm">Italian (Professional)</li>
-                    </ul>
-                </div>
-                
-            </div>
-           
-        
-        </div>
-    </main>
-  </body>
-</html>
-
-
+<style>
+  h2 { @apply text-xl text-black dark:text-white font-bold mt-8 pb-2 border-b border-black/20 dark:border-white/20; }
+  dt { @apply font-bold; }
+  dl { @apply grid mt-4 gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-3; }
+  dd { @apply mb-2 sm:mb-0; }
+  .contacts { overflow-wrap: anywhere; }
+  @page { size: A4; margin: 11mm 13mm; }
+  @media print {
+    :global(html), :global(body), :global(main) {
+      display: block !important; height: auto !important; overflow: visible !important;
+      background: white !important; color: #141414 !important; color-scheme: light;
+    }
+    :global(header), :global(footer), :global(#drawer), #print-cv { display: none !important; }
+    .resume { max-width: none; padding: 0; }
+    .resume :is(h1,h2,.title) { color: black !important; }
+    h1 { font-size: 19pt; line-height: 1.1; }
+    .title { font-size: 12pt; margin-top: 1mm; line-height: 1.25; }
+    .contacts { font-size: 8.5pt; gap: .3mm 3mm; margin-top: 1.6mm; line-height: 1.25; }
+    .contacts a { text-decoration: none; }
+    .bio { margin-top: 2mm; font-size: 10pt; line-height: 1.3; }
+    h2 { font-size: 11pt; line-height: 1.2; margin-top: 3mm; padding-bottom: 1mm; border-color: #444 !important; break-after: avoid; }
+    .qualifications { break-inside: avoid; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 1mm 3mm; font-size: 9pt; line-height: 1.3; margin-top: 2mm; }
+    dd { margin: 0; }
+  }
+</style>

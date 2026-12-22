@@ -1,11 +1,10 @@
 ---
 company: "Theseus"
-role: "Senior Fullstack Engineer (Contract)"
+role: "Senior Full Stack Engineer (Contract)"
 dateStart: "10/01/2023"
 dateEnd: "01/30/2024"
+location: "Turin, Italy (Remote)"
+summary: "Conversation analytics for capital markets teams."
 ---
 
-Led the development of innovative solutions for Theseus, a conversation analytics platform. Focused on improving privacy, efficiency, and analytics in capital markets by optimizing platform functionality.
-
-- Led innovation efforts in capital market data analysis, enhancing privacy and platform efficiency.
-- Improved conversation data processing, analytics, and reporting to drive key business insights.
+Led work on reporting and data processing for a platform that helps capital markets teams analyze conversations privately.

@@ -58,10 +58,8 @@ window.onload = () => {
     drawerThemeButton?.addEventListener("click", changeTheme)
   } 
   
-  document.addEventListener("astro:after-swap", initializeThemeButtons)
   initializeThemeButtons()
 }
 
-document.addEventListener("astro:after-swap", preloadTheme)
 
 preloadTheme()

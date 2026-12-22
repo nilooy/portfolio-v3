@@ -30,13 +30,7 @@ import Container from "@components/Container.astro"
               {SITE.TITLE}
             </a>
           </div>
-          <div class="flex gap-2 justify-center sm:justify-end items-center">
-            <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-            </span>
-            All systems normal
-          </div>
+          <a class="text-sm text-center sm:text-right hover:underline" href="/cv">View CV →</a>
         </div>
       </Container>
     </section>
@@ -45,17 +39,7 @@ import Container from "@components/Container.astro"
       <Container size="md">
         <div class="h-full grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="order-2 sm:order-1 flex flex-col items-center justify-center sm:items-start">
-            <div class="legal">
-              <!-- <a href="/legal/terms" class="text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
-                Terms
-              </a> |
-              <a href="/legal/privacy" class="text-current hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
-                Privacy
-              </a> -->
-            </div>
-            <div class="text-sm mt-2">
-              &copy; 2024 | All rights reserved
-            </div>
+            <div class="text-sm">&copy; {new Date().getFullYear()} {SITE.AUTHOR}</div>
           </div>
   
           <div class="order-1 sm:order-2 flex justify-center sm:justify-end">
@@ -97,6 +81,5 @@ import Container from "@components/Container.astro"
     backToTop?.addEventListener("click", goBackToTop)
   }
 
-  document.addEventListener("astro:after-swap", inintializeBackToTop)
   inintializeBackToTop()
 </script>

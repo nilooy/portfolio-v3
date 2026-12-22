@@ -1,217 +1,86 @@
 ---
 import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
+import Container from "@components/Container.astro"
 import ArrowCard from "@components/ArrowCard"
-import StackCard from "@components/StackCard.astro"
-import { SITE, SOCIALS } from "@consts"
+import WorkList from "@components/WorkList.astro"
+import { SOCIALS } from "@consts"
+import { profile, skills, description } from "@lib/profile"
 
 const posts = (await getCollection("blog"))
   .filter(post => !post.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0,3)
-
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0,3)
-  
-
-const stack = [
-  { 
-    text: "Javascript", 
-    icon: "devicon:javascript", 
-  },
-  { 
-    text: "Typescript", 
-    icon: "devicon:typescript",
-  },
-  { 
-    text: "React.js", 
-    icon: "logos:react", 
-  },
-  { 
-    text: "Next.js", 
-    icon: "cib:next-js", 
-  },
-  { 
-    text: "Node.js", 
-    icon: "vscode-icons:file-type-node", 
-  },
-  {
-    text: "Nest.js",
-    icon: "logos:nestjs",
-  },
-  { 
-    text: "Postgresql", 
-    icon: "devicon:postgresql", 
-  },
-  { 
-    text: "Mysql", 
-    icon: "skill-icons:mysql-light", 
-  },
-  { 
-    text: "Google Cloud", 
-    icon: "devicon:googlecloud", 
-  },
-  { 
-    text: "Tailwind", 
-    icon: "vscode-icons:file-type-tailwind", 
-  },
-]
+  .slice(0, 3)
 ---
 
-<PageLayout title="Home" description={SITE.DESCRIPTION}>
-  
-  <!-- HERO -->
-  <section class="relative h-auto w-full">
-    <!--<div id="planetcont" class='animate absolute inset-0 top-1/4 overflow-hidden'>-->
-    <!--  <div id="crescent" class='absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%'>-->
-    <!--    <div id="planet" class='w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center'>-->
-    <!--      <div id="blur" class='w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl'/>-->
-    <!--    </div>-->
-    <!--  </div>-->
-    <!--</div>-->
-    <div class="h-[50rem] w-full dark:bg-black bg-white  dark:bg-dot-white/[0.2] bg-dot-black/[0.2] relative flex items-center justify-center">
-      {/* Radial gradient for the container to give a faded look */}
-      <div class="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_10%,black)]"></div>
-      <div class="mx-auto max-w-screen-sm p-5 space-y-24 pb-16 animate absolute h-full w-full flex items-center justify-start">
-        <div class='relative w-full h-full flex flex-col items-start justify-center'>
-          <div class='p-5'>
-            <p class='animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75'>
-              Hi, I am Niloy 👋
-            </p>
-            <p class='animated text-2xl md:text-3xl lg:text-4xl font-bold uppercase text-black dark:text-white'>
-              Senior Fullstack Engineer
-            </p>
-            <p class='animated text-sm md:text-base lg:text-lg opacity-75'>
-              Currently designing products for humans.
-            </p>
-            <!-- About Section -->
-            <section class="animate max-w-xl mt-3">
-              <article>     
-                Senior Fullstack Engineer with a strong background in AWS, GCP, and TypeScript, specializing in building scalable, AI-powered platforms. Co-founder of two tech startups, leading the development of innovative tools that enhance productivity and user experience. Passionate about driving digital transformation through cutting-edge solutions.
-              </article>
-            </section>
-            <div id="ctaButtons" class='animated flex flex-wrap gap-4 justify-center mt-5'>
-              <a href='/blog' class='py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend'>
-                Read my blog
-              </a>
-              <a href='/work' class='py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend'>
-                View my work
-              </a>
-            </div>
-          </div>
-          <!-- Tech Stack Section -->
-          <div class="animate">
-            <div class="space-y-4">
-              <p class="font-semibold text-black dark:text-white">
-                Tech Skills
-              </p>
-              <div class="flex flex-wrap items-center gap-2 mt-5">
-                {stack.map(item => (
-                    <StackCard
-                        text={item.text}
-                        icon={item.icon}
-                    />
-                ))}
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
+<PageLayout title={`${profile.title} at ${profile.company}`} description={description}>
+  <section class="intro relative pt-28 sm:pt-36 pb-12 sm:pb-16">
+    <Container size="md">
+      <p class="mb-3 text-lg sm:text-xl font-bold">Hi, I’m Niloy <span aria-hidden="true">👋</span></p>
+      <h1 class="text-black dark:text-white font-bold tracking-tight text-4xl sm:text-5xl">
+        {profile.title}
+      </h1>
+      <p class="mt-2 text-lg font-bold text-teal-800 dark:text-teal-300">
+        {profile.company} <span class="mx-1 font-normal" aria-hidden="true">·</span> {profile.location}
+      </p>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed">
+        I build tools that let developers connect AI agents to live phone calls. At Telnyx,
+        I work on the Agent SDK, Agent Control Plane and edge voice layer. I have {profile.years}+ years of experience
+        in software engineering, including building live streaming platforms and co-founding two AI startups.
+      </p>
+      <div class="mt-6 flex items-center flex-wrap gap-3">
+        <a href="/cv" class="rounded-md bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 font-bold hover:opacity-80">View my CV <span class="ml-1" aria-hidden="true">→</span></a>
+        <a href="#contact" class="rounded-md border border-black/20 dark:border-white/30 px-5 py-2.5 font-bold hover:bg-black/5 dark:hover:bg-white/10">Get in touch</a>
       </div>
-      
-
-    </div>
-
-    
-
-
-  <div class="relative bg-white dark:bg-black">
-    <div class="mx-auto max-w-screen-sm p-5 space-y-10 pb-16">
-
-      <a href="/work" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-        <span class="text-2xl text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-          Check my work experiences
-        </span>
-      </a>
-
-
-
-      <!-- Project Preview Section -->
-      <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">
-              Recent projects
-            </p>
-            <a href="/projects" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                All projects
-              </span>
-            </a>
+    </Container>
+  </section>
+  <div class="pb-12">
+    <Container size="md">
+      <section aria-labelledby="experience" class="pt-4">
+        <h2 id="experience" class="mb-6">Work experience</h2>
+        <WorkList view="preview" />
+        <a class="more mt-6 ml-6" href="/work" aria-label="Show more work experience">Show more <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="block-section">
+        <h2>Technologies</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {skills.map(skill => <li class="rounded border border-black/15 dark:border-white/20 text-sm py-1 px-2.5">{skill}</li>)}
+        </ul>
+      </section>
+      {posts.length > 0 && (
+        <section class="block-section">
+          <div class="flex items-center justify-between mb-4">
+            <h2>Recent writing</h2>
+            <a class="more" href="/blog">All posts →</a>
           </div>
           <ul class="space-y-4">
-            {projects.map((project) => (
-              <li>
-                <ArrowCard entry={project} />
-              </li>
-            ))}
+            {posts.map(post => <li><ArrowCard entry={post} /></li>)}
           </ul>
-        </div>
+        </section>
+      )}
+      <section id="contact" class="block-section scroll-mt-20">
+        <h2>Get in touch</h2>
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+          {SOCIALS.map(social => (
+            <>
+              <dt>{social.NAME}</dt>
+              <dd class="break-words"><a href={social.HREF} class="underline underline-offset-4 hover:text-teal-700 dark:hover:text-teal-300">{social.TEXT}</a></dd>
+            </>
+          ))}
+        </dl>
       </section>
-
-       <!-- Blog Preview Section -->
-       <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">
-              Recent posts
-            </p>
-            <a href="/blog" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                All posts
-              </span>
-            </a>
-          </div>
-          <ul class="space-y-4">
-            {posts.map((post) => (
-              <li>
-                <ArrowCard entry={post} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section class="animate">
-        <div>
-          <p class="font-semibold text-black dark:text-white">
-            Let's Connect
-          </p>
-          <p>
-            Reach out to me via email or on social media.
-          </p>
-          <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min">
-            {SOCIALS.map(social => (
-              <div class="col-span-1 flex items-center gap-1">
-                <span class="whitespace-nowrap truncate">
-                  {social.NAME}
-                </span>
-              </div>
-              <div class="col-span-3 truncate">
-                <a href={social.HREF} target="_blank" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-                  <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                    {social.TEXT}
-                  </span>
-                </a>
-              </div>
-            ))}
-        </div>
-      </section>
-    </div>
+    </Container>
   </div>
 </PageLayout>
+
+<style>
+  .intro::before {
+    @apply bg-dot-black/[0.12] dark:bg-dot-white/[0.18];
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    mask-image: radial-gradient(ellipse at 68% 32%, transparent 5%, black 95%), linear-gradient(to bottom, transparent, black 22%, transparent);
+    mask-composite: intersect;
+  }
+  h2 { @apply text-2xl font-bold text-black dark:text-white tracking-tight; }
+  .more { @apply inline-flex gap-1 items-center font-bold underline underline-offset-4 decoration-teal-600 hover:text-teal-700 dark:hover:text-teal-300; }
+  .block-section { @apply border-t border-black/10 dark:border-white/20 pt-9 mt-10; }
+</style>
